@@ -1,12 +1,13 @@
 
 import Customer from "../../models/customer.js";
+import bcrypt from "bcrypt";
 
 export const customerLoginController = (req, res) => {
   const { phone, password } = req.body;
 
-  Customer.findOne({ phone: phone, password: password })
-    .then((customer) => {
-      if (customer) {
+  Customer.findOne({ phone: phone })
+    .then(async (customer) => {
+      if (customer && await bcrypt.compare(password, customer.password)) {
         res.status(200).json({
           message: "Login successful",
           customerId: customer._id

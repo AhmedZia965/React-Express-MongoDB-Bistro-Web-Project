@@ -1,11 +1,12 @@
 
 import Staff from "../../models/Staff.js";
+import bcrypt from "bcrypt";
 
 export function getStaffLoginController(req, res) {
 
     const { email, password } = req.query;
 
-    Staff.findOne({ email: email }).then((staff) => {
+    Staff.findOne({ email: email }).then(async (staff) => {
 
         if (!staff) {
             return res.status(404).json({
@@ -13,7 +14,7 @@ export function getStaffLoginController(req, res) {
             });
         }
 
-        if (staff.password !== password) {
+        if (!await bcrypt.compare(password, staff.password)) {
             return res.status(401).json({
                 message: "Invalid password"
             });

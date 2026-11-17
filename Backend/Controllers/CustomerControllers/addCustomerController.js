@@ -1,4 +1,6 @@
+
 import Customer from "../../models/customer.js";
+import bcrypt from "bcrypt";
 
 export const customerController = async (req, res) => {
   const { firstName, lastName, email, phone, password } = req.body;
@@ -16,12 +18,14 @@ export const customerController = async (req, res) => {
       return res.status(400).send("Email already registered");
     }
 
+    const hashedPassword = await bcrypt.hash(password, 12);
+
     const newCustomer = new Customer({
       firstName: firstName,
       lastName: lastName,
       email: email,
       phone: phone,
-      password: password,
+      password: hashedPassword,
     });
 
     await newCustomer.save();
