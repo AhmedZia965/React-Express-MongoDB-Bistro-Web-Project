@@ -1,6 +1,6 @@
-
 import Admin from "../../models/admin.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export async function adminLogin(req, res) {
     try {
@@ -16,8 +16,15 @@ export async function adminLogin(req, res) {
             });
         }
 
+        const token = jwt.sign(
+            { id: admin._id },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES_IN }
+        );
+
         res.status(200).json({
-            message: "Admin login successful"
+            message: "Admin login successful",
+            token: token
         });
 
     } catch (error) {

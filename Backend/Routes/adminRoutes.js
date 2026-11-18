@@ -8,11 +8,15 @@ import { getStaff } from "../Controllers/AdminControllers/getStaffController.js"
 import { postOffer } from "../Controllers/AdminControllers/PostOfferController.js";
 import { deleteOffer } from "../Controllers/AdminControllers/DeleteOfferController.js";
 import { getOffers } from "../Controllers/AdminControllers/GetOfferController.js";
+import { verifyToken } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // Admin login
 router.post("/login", adminLogin);
+
+// JWT Authentication
+router.use(verifyToken);
 
 // Get customer feedback
 router.get("/feedback", getCustomerFeedback);
@@ -24,8 +28,8 @@ router.put("/staff/:id", updateStaff);
 router.get("/staff", getStaff);
 
 // Offer management
-router.post("/offers", postOffer); // Add a new offer
-router.get("/offers", getOffers); // Get all offers
-router.delete("/offers/:id", deleteOffer); // Delete an offer
+router.post("/offers", postOffer);
+router.get("/offers", getOffers);
+router.delete("/offers/:id", deleteOffer);
 
 export default router;

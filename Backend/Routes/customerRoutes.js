@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import { customerController } from "../controllers/CustomerControllers/addCustomerController.js";
@@ -12,6 +11,8 @@ import { updateCustomerController } from "../controllers/CustomerControllers/upd
 import { deleteAddressController } from "../controllers/CustomerControllers/deleteAddressController.js";
 import { deleteCustomerController } from "../controllers/CustomerControllers/deleteCustomerController.js";
 
+import { verifyToken } from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
 // Customer registration
@@ -19,6 +20,9 @@ router.post("/register", customerController);
 
 // Customer login
 router.post("/login", customerLoginController);
+
+// JWT Authentication
+router.use(verifyToken);
 
 // Get customer profile
 router.get("/profile/:id", getCustomerProfileController);
