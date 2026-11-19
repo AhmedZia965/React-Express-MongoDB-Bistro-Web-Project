@@ -8,11 +8,18 @@ function StaffDashboard({ language, setLanguage }) {
 
   const navigate = useNavigate()
 
+  const staffRole = sessionStorage.getItem('staffRole')
+
   // Handles staff logout
   function handleLogout() {
     sessionStorage.removeItem('staffLoggedIn')
     sessionStorage.removeItem('staffId')
     sessionStorage.removeItem('staffEmail')
+    sessionStorage.removeItem('staffToken')
+    sessionStorage.removeItem('staffName')
+    sessionStorage.removeItem('employeeId')
+    sessionStorage.removeItem('staffRole')
+    sessionStorage.removeItem('staffWorkTime')
 
     navigate('/staff-login')
   }
@@ -37,6 +44,8 @@ function StaffDashboard({ language, setLanguage }) {
         : 'إدارة القائمة',
 
       path: '/staff-menu',
+
+      allowedRoles: ['Manager']
     },
 
 
@@ -56,9 +65,37 @@ function StaffDashboard({ language, setLanguage }) {
         : 'عرض الطلبات',
 
       path: '/staff-orders',
+
+      allowedRoles: ['Manager', 'Chef']
+    },
+
+
+    {
+      icon: 'bi-person-badge',
+
+      title: language === 'EN'
+        ? 'Staff Profile'
+        : 'الملف الشخصي للموظف',
+
+      description: language === 'EN'
+        ? 'View your personal details.'
+        : 'عرض معلوماتك الشخصية.',
+
+      button: language === 'EN'
+        ? 'View Profile'
+        : 'عرض الملف الشخصي',
+
+      path: '/staff-profile',
+
+      allowedRoles: ['Manager', 'Chef', 'Waiter', 'Cleaner']
     },
 
   ]
+
+  // Show cards according to staff role
+  const filteredCards = dashboardCards.filter((card) =>
+    card.allowedRoles.includes(staffRole)
+  )
 
 
   return (
@@ -114,7 +151,7 @@ function StaffDashboard({ language, setLanguage }) {
 
           <div className="row g-4">
 
-            {dashboardCards.map((card, index) => (
+            {filteredCards.map((card, index) => (
 
               <div
                 className="col-md-6 col-lg-4"

@@ -5,6 +5,12 @@ export const addCustomerFeedbackController = (req, res) => {
   const { id } = req.params;
   const { name, category, experience, message } = req.body;
 
+  if (req.user.id !== id) {
+    return res.status(403).json({
+      message: "Access forbidden. You can only submit feedback for your own account."
+    });
+  }
+
   Customer.findById(id)
     .then((customer) => {
       if (!customer) {

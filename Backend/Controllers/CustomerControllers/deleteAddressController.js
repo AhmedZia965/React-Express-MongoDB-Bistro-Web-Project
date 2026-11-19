@@ -5,6 +5,12 @@ export async function deleteAddressController(req, res) {
     try {
         const { id, addressId } = req.params;
 
+        if (req.user.id !== id) {
+            return res.status(403).json({
+                message: "Access forbidden. You can only delete your own addresses."
+            });
+        }
+
         const customer = await Customer.findById(id);
 
         if (!customer) {

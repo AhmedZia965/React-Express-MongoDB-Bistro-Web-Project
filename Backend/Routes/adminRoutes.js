@@ -1,3 +1,4 @@
+
 import express from "express";
 import { adminLogin } from "../Controllers/AdminControllers/AdminLoginController.js";
 import { getCustomerFeedback } from "../Controllers/AdminControllers/CustomerFeedbackController.js";
@@ -8,15 +9,15 @@ import { getStaff } from "../Controllers/AdminControllers/getStaffController.js"
 import { postOffer } from "../Controllers/AdminControllers/PostOfferController.js";
 import { deleteOffer } from "../Controllers/AdminControllers/DeleteOfferController.js";
 import { getOffers } from "../Controllers/AdminControllers/GetOfferController.js";
-import { verifyToken } from "../middleware/authMiddleware.js";
+import { verifyToken, authorizeRole } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // Admin login
 router.post("/login", adminLogin);
 
-// JWT Authentication
-router.use(verifyToken);
+// JWT Authentication and Authorization
+router.use(verifyToken, authorizeRole("admin"));
 
 // Get customer feedback
 router.get("/feedback", getCustomerFeedback);

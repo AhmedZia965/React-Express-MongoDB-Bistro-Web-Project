@@ -1,3 +1,4 @@
+
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -67,13 +68,18 @@ function CustomerSignup({ language }) {
 
       console.log(response.data)
 
+      // Save customer login information
+      sessionStorage.setItem('customerToken', response.data.token)
+      sessionStorage.setItem('customerId', response.data.customerId)
+      sessionStorage.setItem('isLoggedIn', 'true')
+
       alert(
         language === 'EN'
-          ? 'Form validation successful!'
-          : 'تم التحقق من صحة النموذج بنجاح!'
+          ? 'Account created successfully!'
+          : 'تم إنشاء الحساب بنجاح!'
       )
 
-      navigate('/')
+      navigate('/profile')
 
     } catch (error) {
       console.error('Signup request failed:', error)
@@ -97,7 +103,7 @@ function CustomerSignup({ language }) {
           {/* Signup row */}
           <div className="row justify-content-center align-items-stretch">
 
-            {/* Left side - Signup form */}
+            {/* Signup form */}
             <div className="col-md-6">
 
               {/* Signup card */}
@@ -303,17 +309,6 @@ function CustomerSignup({ language }) {
                 </form>
 
               </div>
-
-            </div>
-
-            {/* Right side - Signup image */}
-            <div className="col-md-6">
-
-              <img
-                src="/Iced.jpg"
-                className="img-fluid signup-image"
-                alt="Signup"
-              />
 
             </div>
 

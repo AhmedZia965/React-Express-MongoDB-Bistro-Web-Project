@@ -1,3 +1,4 @@
+
 import express from "express";
 
 import { customerController } from "../controllers/CustomerControllers/addCustomerController.js";
@@ -8,10 +9,11 @@ import { saveCustomerAddressesController } from "../controllers/CustomerControll
 import { addCustomerFeedbackController } from "../controllers/CustomerControllers/addFeedbackController.js.js";
 
 import { updateCustomerController } from "../controllers/CustomerControllers/updateCustomerController.js";
+import { updateCustomerPasswordController } from "../controllers/CustomerControllers/updateCustomerPasswordController.js";
 import { deleteAddressController } from "../controllers/CustomerControllers/deleteAddressController.js";
 import { deleteCustomerController } from "../controllers/CustomerControllers/deleteCustomerController.js";
 
-import { verifyToken } from "../middleware/authMiddleware.js";
+import { verifyToken, authorizeRole } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -21,14 +23,17 @@ router.post("/register", customerController);
 // Customer login
 router.post("/login", customerLoginController);
 
-// JWT Authentication
-router.use(verifyToken);
+// JWT Authentication and Authorization
+router.use(verifyToken, authorizeRole("customer"));
 
 // Get customer profile
 router.get("/profile/:id", getCustomerProfileController);
 
 // Update customer profile
 router.put("/profile/:id", updateCustomerController);
+
+// Update customer password
+router.put("/password/:id", updateCustomerPasswordController);
 
 // Get customer's saved addresses
 router.get("/addresses/:id", getCustomerAddressesController);

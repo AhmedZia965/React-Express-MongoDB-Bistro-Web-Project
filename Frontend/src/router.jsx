@@ -1,4 +1,5 @@
-import { createBrowserRouter, useOutletContext } from 'react-router-dom'
+
+import { createBrowserRouter, useOutletContext, Navigate } from 'react-router-dom'
 
 import App from './App.jsx'
 
@@ -25,6 +26,7 @@ import StaffLogin from './AdminPages/Staff/StaffLogin'
 import StaffDashboard from './AdminPages/Staff/StaffDashboard'
 import StaffMenu from './AdminPages/Staff/StaffMenu'
 import StaffOrders from './AdminPages/Staff/StaffOrders'
+import StaffProfile from './AdminPages/Staff/StaffProfile'
 
 import AdminLogin from './AdminPages/Admin/AdminLogin'
 import AdminDashboard, {
@@ -42,6 +44,24 @@ function RouteWrapper({ children }) {
   const { language, setLanguage } = useOutletContext()
 
   return children({ language, setLanguage })
+}
+
+
+// Protects Staff Routes
+function StaffRoute({ children, allowedRoles }) {
+
+  const staffToken = sessionStorage.getItem('staffToken')
+  const staffRole = sessionStorage.getItem('staffRole')
+
+  if (!staffToken) {
+    return <Navigate to="/staff-login" replace />
+  }
+
+  if (allowedRoles && !allowedRoles.includes(staffRole)) {
+    return <Navigate to="/staff-dashboard" replace />
+  }
+
+  return children
 }
 
 
@@ -271,48 +291,71 @@ const router = createBrowserRouter([
         )
       },
 
-      // Staff Dashboard
+      // Staff Dashboard - All Staff
       {
         path: 'staff-dashboard',
         element: (
-          <RouteWrapper>
-            {({ language, setLanguage }) => (
-              <StaffDashboard
-                language={language}
-                setLanguage={setLanguage}
-              />
-            )}
-          </RouteWrapper>
+          <StaffRoute>
+            <RouteWrapper>
+              {({ language, setLanguage }) => (
+                <StaffDashboard
+                  language={language}
+                  setLanguage={setLanguage}
+                />
+              )}
+            </RouteWrapper>
+          </StaffRoute>
         )
       },
 
-      // Staff Menu Management
+      // Staff Menu Management - Manager Only
       {
         path: 'staff-menu',
         element: (
-          <RouteWrapper>
-            {({ language, setLanguage }) => (
-              <StaffMenu
-                language={language}
-                setLanguage={setLanguage}
-              />
-            )}
-          </RouteWrapper>
+          <StaffRoute allowedRoles={['Manager']}>
+            <RouteWrapper>
+              {({ language, setLanguage }) => (
+                <StaffMenu
+                  language={language}
+                  setLanguage={setLanguage}
+                />
+              )}
+            </RouteWrapper>
+          </StaffRoute>
         )
       },
 
-      // Staff Orders
+      // Staff Orders - Manager and Chef
       {
         path: 'staff-orders',
         element: (
-          <RouteWrapper>
-            {({ language, setLanguage }) => (
-              <StaffOrders
-                language={language}
-                setLanguage={setLanguage}
-              />
-            )}
-          </RouteWrapper>
+          <StaffRoute allowedRoles={['Manager', 'Chef']}>
+            <RouteWrapper>
+              {({ language, setLanguage }) => (
+                <StaffOrders
+                  language={language}
+                  setLanguage={setLanguage}
+                />
+              )}
+            </RouteWrapper>
+          </StaffRoute>
+        )
+      },
+
+      // Staff Profile - All Staff
+      {
+        path: 'staff-profile',
+        element: (
+          <StaffRoute>
+            <RouteWrapper>
+              {({ language, setLanguage }) => (
+                <StaffProfile
+                  language={language}
+                  setLanguage={setLanguage}
+                />
+              )}
+            </RouteWrapper>
+          </StaffRoute>
         )
       },
 

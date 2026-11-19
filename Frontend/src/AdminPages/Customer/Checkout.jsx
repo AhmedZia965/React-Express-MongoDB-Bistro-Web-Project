@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,42 +8,49 @@ import { getCustomerAddressesAxiosFunction } from "../../Services/CustomerApi";
 import "./Checkout.css";
 
 // Checkout form validation rules
-const checkoutSchema = z.object({
+const checkoutSchema = (isArabic) => z.object({
     fullName: z.string()
         .trim()
-        .min(2, "Full name is required.")
-        .max(40, "Full name cannot exceed 40 characters."),
+        .min(2, isArabic ? "الاسم الكامل مطلوب." : "Full name is required.")
+        .max(40, isArabic ? "لا يمكن أن يتجاوز الاسم الكامل 40 حرفاً." : "Full name cannot exceed 40 characters."),
 
     phone: z.string()
         .trim()
-        .min(1, "Phone number is required.")
-        .regex(/^\+?\d{8,12}$/, "Enter 8–12 digits, optionally starting with +."),
+        .min(1, isArabic ? "رقم الهاتف مطلوب." : "Phone number is required.")
+        .regex(
+            /^\+?\d{8,12}$/,
+            isArabic
+                ? "أدخل من 8 إلى 12 رقماً، مع إمكانية إضافة علامة + في البداية."
+                : "Enter 8–12 digits, optionally starting with +."
+        ),
 
     notes: z.string()
-        .max(500, "Order notes cannot exceed 500 characters."),
+        .max(500, isArabic ? "لا يمكن أن تتجاوز ملاحظات الطلب 500 حرف." : "Order notes cannot exceed 500 characters."),
 
     manualAddress: z.string()
         .trim()
-        .max(300, "Address cannot exceed 300 characters.")
+        .max(300, isArabic ? "لا يمكن أن يتجاوز العنوان 300 حرف." : "Address cannot exceed 300 characters.")
 }).superRefine((data, ctx) => {
     // Require a manual address when manual entry is selected
     if (data.manualAddress.length === 0) {
         ctx.addIssue({
             code: "custom",
             path: ["manualAddress"],
-            message: "Delivery address is required."
+            message: isArabic ? "عنوان التوصيل مطلوب." : "Delivery address is required."
         });
     } else if (data.manualAddress.length < 5) {
         ctx.addIssue({
             code: "custom",
             path: ["manualAddress"],
-            message: "Address must be at least 5 characters long."
+            message: isArabic ? "يجب ألا يقل العنوان عن 5 أحرف." : "Address must be at least 5 characters long."
         });
     }
 });
 
 function Checkout() {
     const navigate = useNavigate();
+    const { language } = useOutletContext();
+    const isArabic = language === "AR";
 
     // Get cart items
     const [cartItems] = useState(() => {
@@ -74,7 +81,7 @@ function Checkout() {
         handleSubmit,
         formState: { errors }
     } = useForm({
-        resolver: zodResolver(checkoutSchema),
+        resolver: zodResolver(checkoutSchema(isArabic)),
         defaultValues: {
             fullName: "",
             phone: "",
@@ -134,7 +141,9 @@ function Checkout() {
 
                 setAddressError(
                     error.response?.data?.message ||
-                    "Unable to load your saved addresses."
+                    (isArabic
+                        ? "تعذر تحميل عناوينك المحفوظة."
+                        : "Unable to load your saved addresses.")
                 );
 
                 // Allow manual address entry if saved addresses cannot load
@@ -145,7 +154,7 @@ function Checkout() {
         }
 
         getSavedAddresses();
-    }, [navigate, customerId]);
+    }, [navigate, customerId, isArabic]);
 
     // Calculate order subtotal
     const subtotal = cartItems.reduce(
@@ -187,7 +196,7 @@ function Checkout() {
             city
         ].filter(Boolean).join(", ");
 
-        return addressText || "Saved address";
+        return addressText || (isArabic ? "عنوان محفوظ" : "Saved address");
     }
 
     // Handle valid checkout form submission
@@ -201,7 +210,7 @@ function Checkout() {
         }
 
         if (cartItems.length === 0) {
-            alert("Your cart is empty.");
+            alert(isArabic ? "سلة التسوق فارغة." : "Your cart is empty.");
             navigate("/menu");
             return;
         }
@@ -211,12 +220,16 @@ function Checkout() {
         if (orderType === "Delivery") {
             if (addressMode === "Saved") {
                 if (savedAddresses.length === 0) {
-                    alert("Please enter a delivery address manually.");
+                    alert(isArabic
+                        ? "يرجى إدخال عنوان التوصيل يدوياً."
+                        : "Please enter a delivery address manually.");
                     return;
                 }
 
                 if (!selectedAddress) {
-                    alert("Please select a delivery address.");
+                    alert(isArabic
+                        ? "يرجى اختيار عنوان للتوصيل."
+                        : "Please select a delivery address.");
                     return;
                 }
 
@@ -225,7 +238,9 @@ function Checkout() {
                 );
 
                 if (!address) {
-                    alert("Please select a valid delivery address.");
+                    alert(isArabic
+                        ? "يرجى اختيار عنوان صحيح."
+                        : "Please select a valid delivery address.");
                     return;
                 }
 
@@ -234,7 +249,9 @@ function Checkout() {
                 deliveryAddress = data.manualAddress.trim();
 
                 if (!deliveryAddress) {
-                    alert("Please enter your delivery address.");
+                    alert(isArabic
+                        ? "يرجى إدخال عنوان التوصيل."
+                        : "Please enter your delivery address.");
                     return;
                 }
             }
@@ -252,7 +269,9 @@ function Checkout() {
 
         // Order placement will be connected to the backend next
         alert(
-            "Your checkout details are ready. Order placement and payment processing will be connected next."
+            isArabic
+                ? "تفاصيل طلبك جاهزة. سيتم ربط تقديم الطلب ومعالجة الدفع لاحقاً."
+                : "Your checkout details are ready. Order placement and payment processing will be connected next."
         );
     }
 
@@ -262,22 +281,40 @@ function Checkout() {
 
                 {/* Page Heading */}
                 <div className="checkout-heading mb-5">
-                    <p className="checkout-eyebrow">ALMOST THERE</p>
-                    <h1>Checkout<span>.</span></h1>
-                    <p>Complete your details for a delicious order.</p>
+                    <p className="checkout-eyebrow">
+                        {isArabic ? "أوشكت على الانتهاء" : "ALMOST THERE"}
+                    </p>
+
+                    <h1>
+                        {isArabic ? "إتمام الطلب" : "Checkout"}<span>.</span>
+                    </h1>
+
+                    <p>
+                        {isArabic
+                            ? "أكمل بياناتك للاستمتاع بطلب لذيذ."
+                            : "Complete your details for a delicious order."}
+                    </p>
                 </div>
 
                 {cartItems.length === 0 ? (
                     <div className="checkout-empty">
                         <i className="bi bi-bag"></i>
-                        <h3>Your cart is empty</h3>
-                        <p>Add some items to your cart before checking out.</p>
+
+                        <h3>
+                            {isArabic ? "سلة التسوق فارغة" : "Your cart is empty"}
+                        </h3>
+
+                        <p>
+                            {isArabic
+                                ? "أضف بعض المنتجات إلى سلتك قبل إتمام الطلب."
+                                : "Add some items to your cart before checking out."}
+                        </p>
 
                         <Link
                             to="/menu"
                             className="btn checkout-primary-btn"
                         >
-                            Explore Menu
+                            {isArabic ? "استكشف القائمة" : "Explore Menu"}
                         </Link>
                     </div>
                 ) : (
@@ -289,9 +326,12 @@ function Checkout() {
                                 <div className="checkout-form-panel">
 
                                     {/* Order Type */}
-                                    <h4>Order Type</h4>
+                                    <h4>{isArabic ? "نوع الطلب" : "Order Type"}</h4>
+
                                     <p className="checkout-description">
-                                        Choose delivery or collect your order yourself.
+                                        {isArabic
+                                            ? "اختر التوصيل أو استلام طلبك بنفسك."
+                                            : "Choose delivery or collect your order yourself."}
                                     </p>
 
                                     <div className="row g-3 mb-4">
@@ -308,9 +348,13 @@ function Checkout() {
                                                 }
                                             >
                                                 <i className="bi bi-truck"></i>
-                                                <span>Delivery</span>
+                                                <span>
+                                                    {isArabic ? "توصيل" : "Delivery"}
+                                                </span>
                                                 <small>
-                                                    Delivered to your address
+                                                    {isArabic
+                                                        ? "سيتم توصيل الطلب إلى عنوانك"
+                                                        : "Delivered to your address"}
                                                 </small>
                                             </button>
                                         </div>
@@ -328,9 +372,13 @@ function Checkout() {
                                                 }
                                             >
                                                 <i className="bi bi-shop"></i>
-                                                <span>Pickup</span>
+                                                <span>
+                                                    {isArabic ? "استلام" : "Pickup"}
+                                                </span>
                                                 <small>
-                                                    Collect from the bistro
+                                                    {isArabic
+                                                        ? "استلم طلبك من المطعم"
+                                                        : "Collect from the bistro"}
                                                 </small>
                                             </button>
                                         </div>
@@ -339,13 +387,22 @@ function Checkout() {
                                     {/* Delivery Address */}
                                     {orderType === "Delivery" && (
                                         <div className="mb-4">
-                                            <h4>Delivery Address</h4>
+                                            <h4>
+                                                {isArabic ? "عنوان التوصيل" : "Delivery Address"}
+                                            </h4>
+
                                             <p className="checkout-description">
-                                                Select a saved address or enter a new one.
+                                                {isArabic
+                                                    ? "اختر عنواناً محفوظاً أو أدخل عنواناً جديداً."
+                                                    : "Select a saved address or enter a new one."}
                                             </p>
 
                                             {loadingAddresses ? (
-                                                <p>Loading saved addresses...</p>
+                                                <p>
+                                                    {isArabic
+                                                        ? "جارٍ تحميل العناوين المحفوظة..."
+                                                        : "Loading saved addresses..."}
+                                                </p>
                                             ) : (
                                                 <>
                                                     {addressError && (
@@ -366,7 +423,9 @@ function Checkout() {
                                                                         setAddressMode("Saved")
                                                                     }
                                                                 />{" "}
-                                                                Use saved address
+                                                                {isArabic
+                                                                    ? "استخدام عنوان محفوظ"
+                                                                    : "Use saved address"}
                                                             </label>
                                                         )}
 
@@ -380,7 +439,9 @@ function Checkout() {
                                                                     setAddressMode("Manual")
                                                                 }
                                                             />{" "}
-                                                            Enter address manually
+                                                            {isArabic
+                                                                ? "إدخال العنوان يدوياً"
+                                                                : "Enter address manually"}
                                                         </label>
                                                     </div>
 
@@ -391,7 +452,9 @@ function Checkout() {
                                                                 htmlFor="savedAddress"
                                                                 className="form-label"
                                                             >
-                                                                Select Saved Address
+                                                                {isArabic
+                                                                    ? "اختر عنواناً محفوظاً"
+                                                                    : "Select Saved Address"}
                                                             </label>
 
                                                             <select
@@ -405,7 +468,9 @@ function Checkout() {
                                                                 }
                                                             >
                                                                 <option value="">
-                                                                    Choose a saved address
+                                                                    {isArabic
+                                                                        ? "اختر عنواناً محفوظاً"
+                                                                        : "Choose a saved address"}
                                                                 </option>
 
                                                                 {savedAddresses.map(address => (
@@ -424,14 +489,20 @@ function Checkout() {
                                                                 htmlFor="manualAddress"
                                                                 className="form-label"
                                                             >
-                                                                Full Delivery Address
+                                                                {isArabic
+                                                                    ? "عنوان التوصيل الكامل"
+                                                                    : "Full Delivery Address"}
                                                             </label>
 
                                                             <textarea
                                                                 className="form-control"
                                                                 id="manualAddress"
                                                                 rows="3"
-                                                                placeholder="Enter building, street, area and city"
+                                                                placeholder={
+                                                                    isArabic
+                                                                        ? "أدخل المبنى والشارع والمنطقة والمدينة"
+                                                                        : "Enter building, street, area and city"
+                                                                }
                                                                 {...register("manualAddress")}
                                                             />
 
@@ -448,9 +519,14 @@ function Checkout() {
                                     )}
 
                                     {/* Contact Details */}
-                                    <h4>Contact Details</h4>
+                                    <h4>
+                                        {isArabic ? "بيانات التواصل" : "Contact Details"}
+                                    </h4>
+
                                     <p className="checkout-description">
-                                        Enter your contact information for this order.
+                                        {isArabic
+                                            ? "أدخل معلومات التواصل الخاصة بك لهذا الطلب."
+                                            : "Enter your contact information for this order."}
                                     </p>
 
                                     <div className="mb-3">
@@ -458,7 +534,7 @@ function Checkout() {
                                             htmlFor="fullName"
                                             className="form-label"
                                         >
-                                            Full Name
+                                            {isArabic ? "الاسم الكامل" : "Full Name"}
                                         </label>
 
                                         <input
@@ -482,7 +558,7 @@ function Checkout() {
                                             htmlFor="phone"
                                             className="form-label"
                                         >
-                                            Phone Number
+                                            {isArabic ? "رقم الهاتف" : "Phone Number"}
                                         </label>
 
                                         <input
@@ -508,7 +584,9 @@ function Checkout() {
                                             htmlFor="notes"
                                             className="form-label"
                                         >
-                                            Order Notes (Optional)
+                                            {isArabic
+                                                ? "ملاحظات الطلب (اختياري)"
+                                                : "Order Notes (Optional)"}
                                         </label>
 
                                         <textarea
@@ -517,7 +595,11 @@ function Checkout() {
                                             }`}
                                             id="notes"
                                             rows="2"
-                                            placeholder="Any special instructions?"
+                                            placeholder={
+                                                isArabic
+                                                    ? "هل لديك أي تعليمات خاصة؟"
+                                                    : "Any special instructions?"
+                                            }
                                             {...register("notes")}
                                         ></textarea>
 
@@ -536,10 +618,12 @@ function Checkout() {
                                 <div className="checkout-summary">
 
                                     <p className="checkout-eyebrow">
-                                        YOUR SELECTION
+                                        {isArabic ? "اختياراتك" : "YOUR SELECTION"}
                                     </p>
 
-                                    <h4>Order Summary</h4>
+                                    <h4>
+                                        {isArabic ? "ملخص الطلب" : "Order Summary"}
+                                    </h4>
 
                                     {cartItems.map(item => (
                                         <div
@@ -548,7 +632,9 @@ function Checkout() {
                                         >
                                             <div>
                                                 <h6>{item.name}</h6>
-                                                <p>Quantity: {item.quantity}</p>
+                                                <p>
+                                                    {isArabic ? "الكمية:" : "Quantity:"} {item.quantity}
+                                                </p>
                                             </div>
 
                                             <strong>
@@ -561,14 +647,17 @@ function Checkout() {
                                     ))}
 
                                     <div className="checkout-summary-line">
-                                        <span>Subtotal</span>
+                                        <span>
+                                            {isArabic ? "المجموع الفرعي" : "Subtotal"}
+                                        </span>
                                         <span>{formatPrice(subtotal)}</span>
                                     </div>
 
                                     <div className="checkout-summary-line">
                                         <span>
-                                            Delivery Fee
-                                            {orderType === "Pickup" && " (Pickup)"}
+                                            {isArabic ? "رسوم التوصيل" : "Delivery Fee"}
+                                            {orderType === "Pickup" &&
+                                                (isArabic ? " (استلام)" : " (Pickup)")}
                                         </span>
                                         <span>{formatPrice(deliveryFee)}</span>
                                     </div>
@@ -576,14 +665,16 @@ function Checkout() {
                                     <div className="checkout-summary-divider"></div>
 
                                     <div className="checkout-total">
-                                        <span>Total</span>
+                                        <span>
+                                            {isArabic ? "الإجمالي" : "Total"}
+                                        </span>
                                         <strong>{formatPrice(total)}</strong>
                                     </div>
 
                                     {/* Payment Method */}
                                     <div className="checkout-payment-section">
                                         <p className="checkout-payment-heading">
-                                            Payment Method
+                                            {isArabic ? "طريقة الدفع" : "Payment Method"}
                                         </p>
 
                                         <div className="checkout-payment-options">
@@ -601,7 +692,9 @@ function Checkout() {
                                                 />
 
                                                 <i className="bi bi-cash-stack"></i>
-                                                <span>Cash</span>
+                                                <span>
+                                                    {isArabic ? "نقداً" : "Cash"}
+                                                </span>
                                             </label>
 
                                             <label
@@ -618,13 +711,17 @@ function Checkout() {
                                                 />
 
                                                 <i className="bi bi-credit-card"></i>
-                                                <span>Card</span>
+                                                <span>
+                                                    {isArabic ? "بطاقة" : "Card"}
+                                                </span>
                                             </label>
                                         </div>
 
                                         <small className="checkout-payment-note">
                                             <i className="bi bi-info-circle"></i>
-                                            Pay in person when your order arrives or is collected.
+                                            {isArabic
+                                                ? "ادفع شخصياً عند وصول طلبك أو استلامه."
+                                                : "Pay in person when your order arrives or is collected."}
                                         </small>
                                     </div>
 
@@ -636,7 +733,7 @@ function Checkout() {
                                             loadingAddresses
                                         }
                                     >
-                                        Place Order
+                                        {isArabic ? "تأكيد الطلب" : "Place Order"}
                                         <i className="bi bi-arrow-right"></i>
                                     </button>
 
@@ -645,13 +742,15 @@ function Checkout() {
                                         className="checkout-back-link"
                                     >
                                         <i className="bi bi-arrow-left"></i>
-                                        Back to Cart
+                                        {isArabic ? "العودة إلى السلة" : "Back to Cart"}
                                     </Link>
 
                                     <div className="cart-security">
                                         <i className="bi bi-shield-check"></i>
                                         <span>
-                                            Freshly prepared. Carefully delivered.
+                                            {isArabic
+                                                ? "طعام طازج التحضير، وتوصيل بعناية."
+                                                : "Freshly prepared. Carefully delivered."}
                                         </span>
                                     </div>
 

@@ -1,6 +1,7 @@
 
 import Customer from "../../models/customer.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export const customerController = async (req, res) => {
   const { firstName, lastName, email, phone, password } = req.body;
@@ -30,9 +31,21 @@ export const customerController = async (req, res) => {
 
     await newCustomer.save();
 
-    res.status(201).send("Customer added successfully");
+    const token = jwt.sign(
+      { id: newCustomer._id, role: "customer" },
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN }
+    );
+
+    res.status(201).json({
+      message: "Customer added successfully",
+      customerId: newCustomer._id,
+      token: token
+    });
 
   } catch (error) {
     res.status(500).send("Error adding customer: " + error);
   }
 };
+
+console.log("UPDATED CUSTOMER REGISTRATION CONTROLLER RUNNING");

@@ -72,6 +72,7 @@
     cursor: pointer;
     transition: 0.3s;
     text-align: left;
+    text-decoration: none;
 }
 
 .admin-sidebar-link i,
@@ -224,12 +225,8 @@
 }
 
 /* =========================================================
-   DASHBOARD BOTTOM SECTION
+   ADMIN PANELS
    ========================================================= */
-
-.admin-bottom-section {
-    margin-bottom: 25px;
-}
 
 .admin-panel {
     height: 100%;
@@ -269,6 +266,43 @@
 .admin-panel-title > i {
     color: #C98F9A;
     font-size: 24px;
+}
+
+/* =========================================================
+   ACTIVE OFFERS TABLE
+   ========================================================= */
+
+.admin-panel .table {
+    margin-bottom: 0;
+    color: #F5F0E6;
+    background-color: transparent;
+    border-color: #302026;
+}
+
+.admin-panel .table thead th {
+    background-color: #2A151D;
+    color: #C98F9A;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 18px;
+    border-bottom: 1px solid #4A2832;
+}
+
+.admin-panel .table tbody td {
+    background-color: #151515;
+    color: #F5F0E6;
+    font-size: 14px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #302026;
+}
+
+.admin-panel .table-hover tbody tr:hover td {
+    background-color: #2A151D;
+    color: #F5F0E6;
+}
+
+.admin-panel .table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 /* =========================================================
@@ -469,4 +503,81 @@
         padding: 20px;
     }
 
+}
+
+
+
+/* ================= ADMIN THEME SETTINGS ================= */
+
+.admin-theme-description {
+    color: #bdbdbd;
+    margin-bottom: 25px;
+}
+
+.admin-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-theme-card {
+    background-color: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-theme-preview {
+    height: 110px;
+    display: flex;
+    position: relative;
+}
+
+.admin-theme-color {
+    flex: 1;
+}
+
+.admin-theme-accent {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+.admin-theme-info {
+    padding: 18px;
+}
+
+.admin-theme-info h5 {
+    color: #F5F0E6;
+    margin-bottom: 8px;
+}
+
+.admin-theme-info p {
+    color: #bdbdbd;
+    font-size: 13px;
+    min-height: 40px;
+}
+
+.admin-theme-status {
+    display: inline-block;
+    color: #C98F9A;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .admin-theme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-theme-grid {
+        grid-template-columns: 1fr;
+    }
 }

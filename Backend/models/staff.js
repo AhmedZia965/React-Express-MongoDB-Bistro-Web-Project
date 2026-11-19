@@ -44,7 +44,7 @@ const staffSchema = new mongoose.Schema({
     role: {
         type: String,
         required: true,
-        enum: ["Waiter", "Chef", "Cleaner"],
+        enum: ["Manager", "Waiter", "Chef", "Cleaner"],
         default: "Waiter"
     },
 
@@ -69,6 +69,15 @@ const staffSchema = new mongoose.Schema({
     }
 
 });
+
+// Allow only one Manager
+staffSchema.index(
+    { role: 1 },
+    {
+        unique: true,
+        partialFilterExpression: { role: "Manager" }
+    }
+);
 
 const Staff = mongoose.models.Staff || mongoose.model("Staff", staffSchema);
 

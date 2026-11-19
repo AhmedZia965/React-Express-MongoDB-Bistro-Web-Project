@@ -1,10 +1,13 @@
+
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import "./Cart.css";
 
 function Cart() {
 
     const navigate = useNavigate();
+    const { language } = useOutletContext();
+    const isArabic = language === "AR";
 
     // Get saved cart items
     const [cartItems, setCartItems] = useState(() => {
@@ -83,9 +86,19 @@ function Cart() {
             <div className="container py-5">
 
                 <div className="cart-heading mb-5">
-                    <p className="cart-eyebrow">YOUR SELECTION</p>
-                    <h1>Your Cart<span>.</span></h1>
-                    <p>Good food is worth looking forward to.</p>
+                    <p className="cart-eyebrow">
+                        {isArabic ? "اختياراتك" : "YOUR SELECTION"}
+                    </p>
+
+                    <h1>
+                        {isArabic ? "سلة التسوق" : "Your Cart"}<span>.</span>
+                    </h1>
+
+                    <p>
+                        {isArabic
+                            ? "الطعام اللذيذ يستحق الانتظار."
+                            : "Good food is worth looking forward to."}
+                    </p>
                 </div>
 
                 <div className="row g-4">
@@ -95,8 +108,13 @@ function Cart() {
                         <div className="cart-items-panel">
 
                             <div className="cart-panel-heading">
-                                <h4>Your Items</h4>
-                                <span>{totalItems} items</span>
+                                <h4>
+                                    {isArabic ? "منتجاتك" : "Your Items"}
+                                </h4>
+
+                                <span>
+                                    {totalItems} {isArabic ? "منتجات" : "items"}
+                                </span>
                             </div>
 
                             {cartItems.length === 0 ? (
@@ -106,17 +124,21 @@ function Cart() {
                                         <i className="bi bi-bag"></i>
                                     </div>
 
-                                    <h3>Your cart is empty</h3>
+                                    <h3>
+                                        {isArabic ? "سلة التسوق فارغة" : "Your cart is empty"}
+                                    </h3>
 
                                     <p>
-                                        Discover something delicious from our menu.
+                                        {isArabic
+                                            ? "اكتشف أشهى الأطباق من قائمتنا."
+                                            : "Discover something delicious from our menu."}
                                     </p>
 
                                     <Link
                                         to="/menu"
                                         className="btn cart-primary-btn"
                                     >
-                                        Explore Menu
+                                        {isArabic ? "استكشف القائمة" : "Explore Menu"}
                                     </Link>
 
                                 </div>
@@ -147,7 +169,7 @@ function Cart() {
                                                 }
                                             >
                                                 <i className="bi bi-trash3"></i>
-                                                Remove
+                                                {isArabic ? "إزالة" : "Remove"}
                                             </button>
                                         </div>
 
@@ -168,7 +190,7 @@ function Cart() {
                                                             -1
                                                         )
                                                     }
-                                                    aria-label="Decrease quantity"
+                                                    aria-label={isArabic ? "تقليل الكمية" : "Decrease quantity"}
                                                 >
                                                     −
                                                 </button>
@@ -183,7 +205,7 @@ function Cart() {
                                                             1
                                                         )
                                                     }
-                                                    aria-label="Increase quantity"
+                                                    aria-label={isArabic ? "زيادة الكمية" : "Increase quantity"}
                                                 >
                                                     +
                                                 </button>
@@ -200,7 +222,7 @@ function Cart() {
                                 className="continue-shopping"
                             >
                                 <i className="bi bi-arrow-left"></i>
-                                Continue Shopping
+                                {isArabic ? "متابعة التسوق" : "Continue Shopping"}
                             </Link>
 
                         </div>
@@ -210,24 +232,28 @@ function Cart() {
                     <div className="col-lg-4">
                         <div className="cart-summary">
 
-                            <p className="cart-eyebrow">THE TOTAL</p>
+                            <p className="cart-eyebrow">
+                                {isArabic ? "الإجمالي" : "THE TOTAL"}
+                            </p>
 
-                            <h4>Order Summary</h4>
+                            <h4>
+                                {isArabic ? "ملخص الطلب" : "Order Summary"}
+                            </h4>
 
                             <div className="summary-line">
-                                <span>Subtotal</span>
+                                <span>{isArabic ? "المجموع الفرعي" : "Subtotal"}</span>
                                 <span>{formatPrice(subtotal)}</span>
                             </div>
 
                             <div className="summary-line">
-                                <span>Delivery Fee</span>
+                                <span>{isArabic ? "رسوم التوصيل" : "Delivery Fee"}</span>
                                 <span>{formatPrice(deliveryFee)}</span>
                             </div>
 
                             <div className="summary-divider"></div>
 
                             <div className="summary-total">
-                                <span>Total</span>
+                                <span>{isArabic ? "الإجمالي" : "Total"}</span>
                                 <strong>{formatPrice(total)}</strong>
                             </div>
 
@@ -239,14 +265,16 @@ function Cart() {
                                 disabled={cartItems.length === 0}
                                 onClick={proceedToCheckout}
                             >
-                                Proceed to Checkout
+                                {isArabic ? "إتمام الطلب" : "Proceed to Checkout"}
                                 <i className="bi bi-arrow-right"></i>
                             </button>
 
                             <div className="cart-security">
                                 <i className="bi bi-shield-check"></i>
                                 <span>
-                                    Freshly prepared. Carefully delivered.
+                                    {isArabic
+                                        ? "طعام طازج التحضير، وتوصيل بعناية."
+                                        : "Freshly prepared. Carefully delivered."}
                                 </span>
                             </div>
 

@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import {
   getCustomerProfileAxiosFunction,
   updateCustomerProfileAxiosFunction,
+  updateCustomerPasswordAxiosFunction,
   getCustomerAddressesAxiosFunction,
   deleteCustomerAddressAxiosFunction,
   deleteCustomerAccountAxiosFunction
@@ -85,6 +86,7 @@ function ProfileManagement({ language, type }) {
   const [addressError, setAddressError] = useState(false)
   const [profileLoading, setProfileLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [passwordSaving, setPasswordSaving] = useState(false)
   const [deletingAddress, setDeletingAddress] = useState('')
   const [deletingAccount, setDeletingAccount] = useState(false)
   const [message, setMessage] = useState('')
@@ -212,6 +214,7 @@ function ProfileManagement({ language, type }) {
   const {
     register: registerPassword,
     handleSubmit: handlePasswordForm,
+    reset: resetPassword,
     formState: { errors: passwordErrors }
   } = useForm({
     resolver: zodResolver(passwordSchema),
@@ -224,8 +227,42 @@ function ProfileManagement({ language, type }) {
 
   // ================= SUBMIT PASSWORD =================
 
-  function handlePasswordSubmit(data) {
-    console.log('Password Form Submitted')
+  async function handlePasswordSubmit(data) {
+    const customerId = sessionStorage.getItem('customerId')
+
+    setMessage('')
+    setErrorMessage('')
+    setPasswordSaving(true)
+
+    try {
+      await updateCustomerPasswordAxiosFunction(
+        customerId,
+        {
+          currentPassword: data.currentPassword,
+          newPassword: data.newPassword
+        }
+      )
+
+      resetPassword()
+
+      setMessage(
+        language === 'EN'
+          ? 'Password updated successfully.'
+          : 'تم تحديث كلمة المرور بنجاح.'
+      )
+
+    } catch (error) {
+      console.error('Error updating password:', error)
+
+      setErrorMessage(
+        error.response?.data?.message ||
+        (language === 'EN'
+          ? 'Could not update password.'
+          : 'تعذر تحديث كلمة المرور.')
+      )
+    } finally {
+      setPasswordSaving(false)
+    }
   }
 
   // ================= DELETE ADDRESS =================
@@ -557,8 +594,14 @@ function ProfileManagement({ language, type }) {
                 )}
               </div>
 
-              <button type="submit" className="profile-management-btn">
-                {language === 'EN' ? 'Change Password' : 'تغيير كلمة المرور'}
+              <button
+                type="submit"
+                className="profile-management-btn"
+                disabled={passwordSaving}
+              >
+                {passwordSaving
+                  ? (language === 'EN' ? 'Updating...' : 'جارٍ التحديث...')
+                  : (language === 'EN' ? 'Change Password' : 'تغيير كلمة المرور')}
               </button>
 
             </form>

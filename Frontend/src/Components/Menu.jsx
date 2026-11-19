@@ -10,7 +10,7 @@ function Menu({ language }) {
       nameAR: 'التوقيع',
       descriptionEN: 'A juicy signature burger prepared with fresh ingredients.',
       descriptionAR: 'برجر مميز محضر من مكونات طازجة ولذيذة.',
-      price: 'PKR 1400'
+      price: 'KWD 4.5'
     },
     {
       image: '/IcedCoffee2.jpg',
@@ -19,7 +19,7 @@ function Menu({ language }) {
       nameAR: 'أمريكانو بالفانيليا',
       descriptionEN: 'A smooth Americano with a touch of sweet vanilla flavor.',
       descriptionAR: 'أمريكانو ناعم مع لمسة من نكهة الفانيليا الحلوة.',
-      price: 'PKR 650'
+      price: 'KWD 1.75'
     },
     {
       image: '/Cake1.jpg',
@@ -28,7 +28,7 @@ function Menu({ language }) {
       nameAR: 'كيكة ماتيلدا',
       descriptionEN: 'A rich and delicious chocolate cake made for sweet moments.',
       descriptionAR: 'كيكة شوكولاتة غنية ولذيذة للحظات الحلوة.',
-      price: 'PKR 850'
+      price: 'KWD 2.25'
     }
   ]
 

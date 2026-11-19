@@ -1205,3 +1205,40 @@
         font-size: 13px;
     }
 }
+
+
+
+
+
+
+
+/* ================= STAFF PROFILE ================= */
+
+.staff-profile-details {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.staff-profile-details label {
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: #333;
+}
+
+.staff-profile-details input {
+  padding: 11px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  color: #555;
+  cursor: default;
+}
+
+.staff-profile-details input:focus {
+  box-shadow: none;
+  border-color: #ddd;
+}
+
+.staff-profile-details input[readonly] {
+  background-color: #f8f8f8;
+}

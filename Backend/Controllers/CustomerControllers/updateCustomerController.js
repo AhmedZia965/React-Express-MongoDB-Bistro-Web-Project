@@ -6,6 +6,12 @@ export async function updateCustomerController(req, res) {
         const { id } = req.params;
         const { firstName, lastName, email, phone } = req.body;
 
+        if (req.user.id !== id) {
+            return res.status(403).json({
+                message: "Access forbidden. You can only update your own profile."
+            });
+        }
+
         const customer = await Customer.findByIdAndUpdate(
             id,
             {

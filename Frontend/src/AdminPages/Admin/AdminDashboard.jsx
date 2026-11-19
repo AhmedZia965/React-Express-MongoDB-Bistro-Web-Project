@@ -1,6 +1,11 @@
+
 import '../Admin/Dashboard.css'
-import { useState } from 'react'
-import { NavLink, Outlet, useNavigate, useOutletContext } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet, useNavigate, useOutletContext, useLocation } from 'react-router-dom'
+import {
+  getStaffAxiosFunction,
+  getCustomerFeedbackAxiosFunction
+} from '../../Services/AdminApi.js'
 
 
 // Reusable stat card
@@ -28,14 +33,39 @@ function AdminDashboard({ language }) {
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
   const navigate = useNavigate()
+  const location = useLocation()
 
-  // Shared DATA only (page switching is now done by the router).
-  // Replace these with API calls when the database is connected.
+  // Shared DATA
   const [staff, setStaff] = useState([])
   const [customers, setCustomers] = useState([])
   const [offers, setOffers] = useState([])
 
-  // "to" is relative to the dashboard route, so no hard-coded base path
+  // Fetch staff and customer feedback from database
+  useEffect(() => {
+
+    async function loadDashboardData() {
+
+      try {
+
+        const staffResponse = await getStaffAxiosFunction()
+        setStaff(staffResponse.data)
+
+        const feedbackResponse = await getCustomerFeedbackAxiosFunction()
+        setCustomers(feedbackResponse.data)
+
+      } catch (error) {
+
+        console.error("Failed to load dashboard data:", error)
+
+      }
+
+    }
+
+    loadDashboardData()
+
+  }, [location.pathname])
+
+  // "to" is relative to the dashboard route
   const links = [
     { to: '.',         end: true, icon: 'bi-grid-1x2-fill',     label: t('Dashboard', 'لوحة التحكم') },
     { to: 'staff',     icon: 'bi-people-fill',       label: t('Staff Management', 'إدارة الموظفين') },
@@ -85,7 +115,6 @@ function AdminDashboard({ language }) {
       </div>
 
       <div className="admin-main">
-        {/* The current page renders here, based on the URL */}
         <Outlet context={{ language, staff, setStaff, customers, setCustomers, offers, setOffers }} />
       </div>
 
@@ -102,8 +131,11 @@ export default AdminDashboard
 
 export function AdminHome() {
 
-  const { language, staff, customers } = useOutletContext()
+  const { language, staff, offers } = useOutletContext()
   const t = (en, ar) => (language === 'EN' ? en : ar)
+
+  // Show only active offers
+  const activeOffers = offers.filter((offer) => offer.status === 'Active')
 
   return (
 
@@ -118,56 +150,69 @@ export function AdminHome() {
         <i className="bi bi-cup-hot-fill"></i>
       </div>
 
+      {/* Dashboard Statistics */}
       <div className="row g-4 admin-statistics">
-        <StatCard className="col-xl-3 col-md-6" icon="bi-people-fill" label={t('Total Customers', 'إجمالي العملاء')}>
-          {customers.length}
-        </StatCard>
-        <StatCard className="col-xl-3 col-md-6" icon="bi-person-badge-fill" label={t('Total Staff', 'إجمالي الموظفين')}>
+
+        <StatCard
+          className="col-xl-6 col-md-6"
+          icon="bi-person-badge-fill"
+          label={t('Total Staff', 'إجمالي الموظفين')}
+        >
           {staff.length}
         </StatCard>
-        <StatCard className="col-xl-3 col-md-6" icon="bi-bag-check-fill" label={t('Total Orders', 'إجمالي الطلبات')}>
-          0
-        </StatCard>
-        <StatCard className="col-xl-3 col-md-6" icon="bi-cash-stack" label={t('Total Revenue', 'إجمالي الإيرادات')}>
+
+        <StatCard
+          className="col-xl-6 col-md-6"
+          icon="bi-cash-stack"
+          label={t('Total Revenue', 'إجمالي الإيرادات')}
+        >
           0 <small>KWD</small>
         </StatCard>
+
       </div>
 
-      <div className="row g-4 admin-bottom-section">
+      {/* Current Active Offers */}
+      <div className="admin-panel admin-large-panel">
 
-        <div className="col-lg-7">
-          <div className="admin-panel">
-            <div className="admin-panel-title">
-              <div>
-                <span>{t('ACTIVITY', 'النشاط')}</span>
-                <h4>{t('Recent Activity', 'النشاط الأخير')}</h4>
-              </div>
-              <i className="bi bi-activity"></i>
-            </div>
-            <div className="admin-empty-state">
-              <i className="bi bi-inbox"></i>
-              <h5>{t('No Recent Activity', 'لا يوجد نشاط حديث')}</h5>
-              <p>{t('New activity will appear here when your system has data.', 'سيظهر النشاط الجديد هنا عند وجود بيانات في النظام.')}</p>
-            </div>
+        <div className="admin-panel-title">
+          <div>
+            <span>{t('OFFERS', 'العروض')}</span>
+            <h4>{t('Current Active Offers', 'العروض النشطة الحالية')}</h4>
           </div>
+          <i className="bi bi-tag-fill"></i>
         </div>
 
-        <div className="col-lg-5">
-          <div className="admin-panel">
-            <div className="admin-panel-title">
-              <div>
-                <span>{t('SYSTEM', 'النظام')}</span>
-                <h4>{t('System Summary', 'ملخص النظام')}</h4>
-              </div>
-              <i className="bi bi-bar-chart-fill"></i>
-            </div>
-            <div className="admin-empty-state">
-              <i className="bi bi-check-circle"></i>
-              <h5>{t('System Ready', 'النظام جاهز')}</h5>
-              <p>{t('Use the sidebar to manage your bistro.', 'استخدم القائمة الجانبية لإدارة المطعم.')}</p>
-            </div>
-          </div>
-        </div>
+        <table className="table table-hover align-middle">
+
+          <thead>
+            <tr>
+              <th>{t('Offer Name', 'اسم العرض')}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {activeOffers.length > 0 ? (
+
+              activeOffers.map((offer) => (
+                <tr key={offer._id}>
+                  <td>{offer.name}</td>
+                </tr>
+              ))
+
+            ) : (
+
+              <tr>
+                <td className="text-center">
+                  {t('No active offers available.', 'لا توجد عروض نشطة حالياً.')}
+                </td>
+              </tr>
+
+            )}
+
+          </tbody>
+
+        </table>
 
       </div>
 
@@ -182,8 +227,14 @@ export function AdminHome() {
 
 export function AdminReports() {
 
-  const { language } = useOutletContext()
+  const { language, customers } = useOutletContext()
   const t = (en, ar) => (language === 'EN' ? en : ar)
+
+  // Calculate total feedback entries from all customers
+  const totalFeedbacks = customers.reduce(
+    (total, customer) => total + (customer.feedbacks?.length || 0),
+    0
+  )
 
   return (
 
@@ -198,9 +249,23 @@ export function AdminReports() {
       </div>
 
       <div className="row g-4">
-        <StatCard className="col-md-4" icon="bi-bag-check-fill" label={t('Total Orders', 'إجمالي الطلبات')}>0</StatCard>
-        <StatCard className="col-md-4" icon="bi-calendar-check-fill" label={t('Reservations', 'الحجوزات')}>0</StatCard>
-        <StatCard className="col-md-4" icon="bi-chat-square-heart-fill" label={t('Feedback', 'التقييمات')}>0</StatCard>
+
+        <StatCard
+          className="col-md-6"
+          icon="bi-bag-check-fill"
+          label={t('Total Orders', 'إجمالي الطلبات')}
+        >
+          0
+        </StatCard>
+
+        <StatCard
+          className="col-md-6"
+          icon="bi-chat-square-heart-fill"
+          label={t('Feedback', 'التقييمات')}
+        >
+          {totalFeedbacks}
+        </StatCard>
+
       </div>
 
     </div>
@@ -217,22 +282,81 @@ export function AdminSettings() {
   const { language } = useOutletContext()
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
+  const themes = [
+    {
+      name: 'Burgundy / Creamy',
+      description: 'Elegant burgundy with warm creamy tones.',
+      colors: ['#800020', '#F5F0E6'],
+      accent: '#C98F9A'
+    },
+    {
+      name: 'Kuwaiti Flag',
+      description: 'Inspired by the colors of the Kuwaiti flag.',
+      colors: ['#007A3D', '#FFFFFF', '#CE1126', '#000000'],
+      accent: '#007A3D'
+    },
+    {
+      name: 'Monochrome Red',
+      description: '50% Black, 45% White and 5% Red accents.',
+      colors: ['#000000', '#FFFFFF'],
+      accent: '#D62828'
+    }
+  ]
+
   return (
 
     <div className="admin-panel admin-large-panel">
 
       <div className="admin-panel-title">
         <div>
-          <span>{t('SYSTEM', 'النظام')}</span>
-          <h4>{t('Admin Settings', 'إعدادات المسؤول')}</h4>
+          <span>{t('APPEARANCE', 'المظهر')}</span>
+          <h4>{t('Dashboard Themes', 'سمات لوحة التحكم')}</h4>
         </div>
-        <i className="bi bi-gear-fill"></i>
+        <i className="bi bi-palette-fill"></i>
       </div>
 
-      <div className="admin-empty-state">
-        <i className="bi bi-gear"></i>
-        <h5>{t('Settings', 'الإعدادات')}</h5>
-        <p>{t('Admin system settings will be added here.', 'ستتم إضافة إعدادات نظام المسؤول هنا.')}</p>
+      <p className="admin-theme-description">
+        {t(
+          'Choose your preferred dashboard theme. Theme switching will be available in a future update.',
+          'اختر المظهر المفضل للوحة التحكم. سيكون تغيير المظهر متاحاً في تحديث مستقبلي.'
+        )}
+      </p>
+
+      <div className="admin-theme-grid">
+
+        {themes.map((theme) => (
+
+          <div className="admin-theme-card" key={theme.name}>
+
+            <div className="admin-theme-preview">
+
+              {theme.colors.map((color, index) => (
+                <div
+                  key={index}
+                  className="admin-theme-color"
+                  style={{ backgroundColor: color }}
+                ></div>
+              ))}
+
+              <div
+                className="admin-theme-accent"
+                style={{ backgroundColor: theme.accent }}
+              ></div>
+
+            </div>
+
+            <div className="admin-theme-info">
+              <h5>{theme.name}</h5>
+              <p>{t(theme.description, theme.description)}</p>
+              <span className="admin-theme-status">
+                {t('Coming Soon', 'قريباً')}
+              </span>
+            </div>
+
+          </div>
+
+        ))}
+
       </div>
 
     </div>

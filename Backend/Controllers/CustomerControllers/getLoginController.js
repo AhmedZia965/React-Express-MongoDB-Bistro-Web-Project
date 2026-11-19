@@ -1,3 +1,4 @@
+
 import Customer from "../../models/customer.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -10,7 +11,7 @@ export const customerLoginController = (req, res) => {
       if (customer && await bcrypt.compare(password, customer.password)) {
 
         const token = jwt.sign(
-          { id: customer._id },
+          { id: customer._id, role: "customer" },
           process.env.JWT_SECRET,
           { expiresIn: process.env.JWT_EXPIRES_IN }
         );

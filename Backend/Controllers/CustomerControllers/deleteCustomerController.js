@@ -5,6 +5,12 @@ export async function deleteCustomerController(req, res) {
     try {
         const { id } = req.params;
 
+        if (req.user.id !== id) {
+            return res.status(403).json({
+                message: "Access forbidden. You can only delete your own account."
+            });
+        }
+
         const customer = await Customer.findByIdAndDelete(id);
 
         if (!customer) {

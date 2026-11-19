@@ -4,6 +4,12 @@ import Customer from "../../models/customer.js";
 export const getCustomerProfileController = (req, res) => {
   const { id } = req.params;
 
+  if (req.user.id !== id) {
+    return res.status(403).json({
+      message: "Access forbidden. You can only access your own profile."
+    });
+  }
+
   Customer.findById(id)
     .then((customer) => {
       if (customer) {

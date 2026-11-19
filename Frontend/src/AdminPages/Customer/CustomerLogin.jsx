@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -11,7 +12,7 @@ const loginSchema = z.object({
     .min(8, 'Phone number must have at least 8 digits')
     .max(12, 'Phone number cannot exceed 12 characters')
     .regex(
-      /^(?:\+[0-9]{8,11}|[0-9]{8,12})$/,
+      /^\+?[0-9]{8,12}$/,
       'Enter a valid phone number (8-12 digits, optional +)'
     ),
 
@@ -36,8 +37,10 @@ function CustomerLogin({ language }) {
     try {
       const response = await loginAxiosFunction(data)
       console.log(response.data)
+
       sessionStorage.setItem('isLoggedIn', 'true')
       sessionStorage.setItem('customerId', response.data.customerId)
+      sessionStorage.setItem('customerToken', response.data.token)
 
       // Redirect to the landing page after successful login
       navigate('/')

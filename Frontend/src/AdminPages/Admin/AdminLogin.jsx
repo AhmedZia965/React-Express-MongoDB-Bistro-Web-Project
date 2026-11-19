@@ -32,18 +32,20 @@ function AdminLogin({ language, setLanguage }) {
   })
 
   // Handles Admin Login
-  async function handleLogin(data) {
-    try {
-      const response = await adminLoginAxiosFunction(data)
+async function handleLogin(data) {
+  try {
+    const response = await adminLoginAxiosFunction(data)
 
-      alert(response.data.message)
+    sessionStorage.setItem('adminToken', response.data.token)
 
-      navigate('/admin-dashboard')
+    alert(response.data.message)
 
-    } catch (error) {
-      alert(error.response?.data?.message || 'Admin login failed')
-    }
+    navigate('/admin-dashboard')
+
+  } catch (error) {
+    alert(error.response?.data?.message || 'Admin login failed')
   }
+}
 
   return (
 

@@ -51,6 +51,12 @@ function StaffLogin({ language, setLanguage }) {
         sessionStorage.setItem('staffLoggedIn', 'true')
         sessionStorage.setItem('staffId', response.data.staffId)
         sessionStorage.setItem('staffEmail', response.data.email)
+        sessionStorage.setItem('staffToken', response.data.token)
+
+        sessionStorage.setItem('staffName', response.data.name)
+        sessionStorage.setItem('employeeId', response.data.employeeId)
+        sessionStorage.setItem('staffRole', response.data.role)
+        sessionStorage.setItem('staffWorkTime', response.data.workTime)
 
         navigate('/staff-dashboard')
       }

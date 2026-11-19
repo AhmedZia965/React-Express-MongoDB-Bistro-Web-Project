@@ -26,8 +26,8 @@ const staffSchema = z.object({
   id: z.string()
     .trim()
     .regex(
-      /^(WT|CH|CL)\d{3,13}$/,
-      'Staff ID must start with WT, CH or CL followed by 3-13 digits'
+      /^(WT|CH|CL|MG)\d{3,13}$/,
+      'Staff ID must start with WT, CH, CL or MG followed by 3-13 digits'
     ),
 
   email: z.string()
@@ -51,7 +51,7 @@ const staffSchema = z.object({
       'Enter a valid phone number (8-12 digits, optional +)'
     ),
 
-  role: z.enum(['Waiter', 'Chef', 'Cleaner']),
+  role: z.enum(['Waiter', 'Chef', 'Cleaner','Manager']),
 
   workTime: z.enum(['Morning', 'Evening', 'Night']),
 
@@ -75,7 +75,8 @@ const staffSchema = z.object({
   const rolePrefixes = {
     Waiter: 'WT',
     Chef: 'CH',
-    Cleaner: 'CL'
+    Cleaner: 'CL',
+    Manager: 'MG'
   }
 
   if (
@@ -462,6 +463,7 @@ function StaffManagement() {
                   <option value="Waiter">{t('Waiter', 'نادل')}</option>
                   <option value="Chef">{t('Chef', 'طاهٍ')}</option>
                   <option value="Cleaner">{t('Cleaner', 'عامل نظافة')}</option>
+                  <option value="Manager">{t('Manager', 'مدير')}</option>
                 </select>
                 {fieldError('role')}
               </div>
