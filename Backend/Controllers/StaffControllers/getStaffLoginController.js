@@ -1,7 +1,6 @@
-
 import Staff from "../../models/Staff.js";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+import { generateToken } from "../../Utils/tokens.js";
 
 export function getStaffLoginController(req, res) {
 
@@ -21,11 +20,7 @@ export function getStaffLoginController(req, res) {
             });
         }
 
-        const token = jwt.sign(
-            { id: staff._id, role: "staff", staffRole: staff.role },
-            process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN }
-        );
+        const token = generateToken(staff._id, "staff", staff.role);
 
         res.status(200).json({
             message: "Login successful",

@@ -1,7 +1,6 @@
-
 import Customer from "../../models/customer.js";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+import { generateToken } from "../../Utils/tokens.js";
 
 export const customerLoginController = (req, res) => {
   const { phone, password } = req.body;
@@ -10,11 +9,7 @@ export const customerLoginController = (req, res) => {
     .then(async (customer) => {
       if (customer && await bcrypt.compare(password, customer.password)) {
 
-        const token = jwt.sign(
-          { id: customer._id, role: "customer" },
-          process.env.JWT_SECRET,
-          { expiresIn: process.env.JWT_EXPIRES_IN }
-        );
+        const token = generateToken(customer._id, "customer");
 
         res.status(200).json({
           message: "Login successful",
