@@ -113,14 +113,16 @@ const router = createBrowserRouter([
             {
                 path: 'addresses',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <Addresses language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
+                        <RouteWrapper>
+                            {({ language }) => (
+                                <>
+                                    <Addresses language={language} />
+                                    <Footer language={language} />
+                                </>
+                            )}
+                        </RouteWrapper>
+                    </ProtectedRoute>
                 )
             },
 
@@ -158,14 +160,16 @@ const router = createBrowserRouter([
             {
                 path: 'checkout',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <Checkout language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
+                        <RouteWrapper>
+                            {({ language }) => (
+                                <>
+                                    <Checkout language={language} />
+                                    <Footer language={language} />
+                                </>
+                            )}
+                        </RouteWrapper>
+                    </ProtectedRoute>
                 )
             },
 
@@ -248,14 +252,16 @@ const router = createBrowserRouter([
             {
                 path: 'profile',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <CustomerProfile language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
+                        <RouteWrapper>
+                            {({ language }) => (
+                                <>
+                                    <CustomerProfile language={language} />
+                                    <Footer language={language} />
+                                </>
+                            )}
+                        </RouteWrapper>
+                    </ProtectedRoute>
                 )
             },
 
@@ -263,14 +269,16 @@ const router = createBrowserRouter([
             {
                 path: 'profile-management',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <ProfileManagement language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
+                        <RouteWrapper>
+                            {({ language }) => (
+                                <>
+                                    <ProfileManagement language={language} />
+                                    <Footer language={language} />
+                                </>
+                            )}
+                        </RouteWrapper>
+                    </ProtectedRoute>
                 )
             },
 

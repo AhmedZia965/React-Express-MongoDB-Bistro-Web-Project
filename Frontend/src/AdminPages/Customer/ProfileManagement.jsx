@@ -64,13 +64,13 @@ function ProfileManagement({ language, type }) {
   // ================= LOGIN CHECK =================
 
   useEffect(() => {
-  const customerToken = sessionStorage.getItem('customerToken')
-  const customerId = sessionStorage.getItem('customerId')
+    const customerToken = sessionStorage.getItem('customerToken')
+    const customerId = sessionStorage.getItem('customerId')
 
-  if (!customerToken || !customerId) {
-    navigate('/login', { replace: true })
-  }
-}, [navigate])
+    if (!customerToken || !customerId) {
+      navigate('/login', { replace: true })
+    }
+  }, [navigate])
 
   const [section, setSection] = useState(type || 'profile')
   const [addresses, setAddresses] = useState([])
@@ -102,10 +102,10 @@ function ProfileManagement({ language, type }) {
   })
 
   useEffect(() => {
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
-    const loggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
 
-    if (!loggedIn || !customerId) return
+    if (!customerToken || !customerId) return
 
     getCustomerProfileAxiosFunction(customerId)
       .then((response) => {
@@ -134,10 +134,10 @@ function ProfileManagement({ language, type }) {
   // ================= RETRIEVE ADDRESSES =================
 
   useEffect(() => {
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
-    const loggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
 
-    if (!loggedIn || !customerId) return
+    if (!customerToken || !customerId) return
 
     setAddressLoading(true)
 
@@ -320,10 +320,9 @@ function ProfileManagement({ language, type }) {
     try {
       await deleteCustomerAccountAxiosFunction(customerId)
 
-      sessionStorage.removeItem('isLoggedIn')
+      sessionStorage.removeItem('customerToken')
       sessionStorage.removeItem('customerId')
 
-      setIsLoggedIn(false)
       navigate('/', { replace: true })
     } catch (error) {
       console.error('Error deleting account:', error)
@@ -342,16 +341,10 @@ function ProfileManagement({ language, type }) {
   // ================= LOGOUT =================
 
   function handleLogout() {
-    sessionStorage.removeItem('isLoggedIn')
+    sessionStorage.removeItem('customerToken')
     sessionStorage.removeItem('customerId')
 
-    setIsLoggedIn(false)
     navigate('/', { replace: true })
-  }
-
-  // Prevents the page from displaying when logged out
-  if (!isLoggedIn) {
-    return null
   }
 
   return (

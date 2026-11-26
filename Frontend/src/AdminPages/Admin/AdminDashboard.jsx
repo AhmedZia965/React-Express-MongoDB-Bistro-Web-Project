@@ -40,6 +40,12 @@ function AdminDashboard({ language }) {
   const [customers, setCustomers] = useState([])
   const [offers, setOffers] = useState([])
 
+  // Admin logout
+  function handleLogout() {
+    sessionStorage.removeItem('adminToken')
+    navigate('/admin-login', { replace: true })
+  }
+
   // Fetch staff and customer feedback from database
   useEffect(() => {
 
@@ -106,7 +112,7 @@ function AdminDashboard({ language }) {
 
         <button
           className="admin-sidebar-logout"
-          onClick={() => navigate('/admin-login')}
+          onClick={handleLogout}
         >
           <i className="bi bi-box-arrow-left"></i>
           <span>{t('Logout', 'تسجيل الخروج')}</span>

@@ -34,7 +34,7 @@ const addressSchema = z.object({
 
   street: z.string()
     .trim()
-    .min(2, 'Street must have at least 2 characters')
+    .min(1, 'Street must have at least 1 characters')
     .max(60, 'Street cannot exceed 60 characters'),
 
   building: z.string()
