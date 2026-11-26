@@ -68,13 +68,16 @@ function Cart() {
         return `KWD ${Number(price).toFixed(3)}`;
     }
 
-    // Proceed to checkout only if logged in
+    // Proceed to checkout only if customer token exists
     function proceedToCheckout() {
         if (cartItems.length === 0) {
             return;
         }
 
-        if (sessionStorage.getItem("isLoggedIn") === "true") {
+        const customerToken = sessionStorage.getItem("customerToken");
+        const customerId = sessionStorage.getItem("customerId");
+
+        if (customerToken && customerId) {
             navigate("/checkout");
         } else {
             navigate("/login");

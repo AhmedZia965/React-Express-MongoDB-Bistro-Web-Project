@@ -37,8 +37,6 @@ function CustomerLogin({ language }) {
     try {
       const response = await loginAxiosFunction(data)
       console.log(response.data)
-
-      sessionStorage.setItem('isLoggedIn', 'true')
       sessionStorage.setItem('customerId', response.data.customerId)
       sessionStorage.setItem('customerToken', response.data.token)
 

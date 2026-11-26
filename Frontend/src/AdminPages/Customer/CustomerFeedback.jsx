@@ -29,12 +29,6 @@ const feedbackSchema = z.object({
 function CustomerFeedback({ language }) {
   const navigate = useNavigate()
 
-  // Checks whether the customer is logged in
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem('isLoggedIn') === 'true' &&
-    Boolean(sessionStorage.getItem('customerId'))
-  )
-
   // Stores the selected experience
   const [experience, setExperience] = useState('')
 
@@ -43,14 +37,11 @@ function CustomerFeedback({ language }) {
 
   // Checks login status
   useEffect(() => {
-    const loggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
 
-    if (!loggedIn || !customerId) {
-      setIsLoggedIn(false)
+    if (!customerToken || !customerId) {
       navigate('/login', { replace: true })
-    } else {
-      setIsLoggedIn(true)
     }
   }, [navigate])
 
@@ -81,10 +72,10 @@ function CustomerFeedback({ language }) {
       return
     }
 
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
 
-    if (!customerId) {
-      setIsLoggedIn(false)
+    if (!customerToken || !customerId) {
       navigate('/login', { replace: true })
       return
     }
@@ -105,11 +96,6 @@ function CustomerFeedback({ language }) {
           : 'فشل إرسال التقييم. يرجى المحاولة مرة أخرى.'
       )
     }
-  }
-
-  // Prevents the page from displaying when logged out
-  if (!isLoggedIn) {
-    return null
   }
 
   return (

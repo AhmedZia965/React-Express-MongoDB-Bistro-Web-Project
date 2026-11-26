@@ -9,24 +9,15 @@ function CustomerProfile({ language }) {
   // Stores customer details from the database
   const [customer, setCustomer] = useState(null)
 
-  // Checks whether the customer is logged in
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem('isLoggedIn') === 'true' &&
-    Boolean(sessionStorage.getItem('customerId'))
-  )
-
   // Checks login status and retrieves customer details
   useEffect(() => {
-    const loggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
 
-    if (!loggedIn || !customerId) {
-      setIsLoggedIn(false)
+    if (!customerToken || !customerId) {
       navigate('/login', { replace: true })
       return
     }
-
-    setIsLoggedIn(true)
 
     // Gets customer details from the backend
     getCustomerProfileAxiosFunction(customerId)
@@ -43,18 +34,12 @@ function CustomerProfile({ language }) {
 
   // Handles logout
   function handleLogout() {
-    sessionStorage.removeItem('isLoggedIn')
+    sessionStorage.removeItem('customerToken')
     sessionStorage.removeItem('customerId')
 
-    setIsLoggedIn(false)
     setCustomer(null)
 
     navigate('/', { replace: true })
-  }
-
-  // Prevents the profile page from displaying when logged out
-  if (!isLoggedIn) {
-    return null
   }
 
   return (
@@ -151,12 +136,10 @@ function CustomerProfile({ language }) {
 
                 {/* ================= EDIT PROFILE ================= */}
 
-                {isLoggedIn && (
-                  <Link to="/profile-management" className="profile-dashboard-btn">
-                    {language === 'EN' ? 'Edit Profile' : 'تعديل الملف الشخصي'}
-                    <i className="bi bi-pencil ms-2"></i>
-                  </Link>
-                )}
+                <Link to="/profile-management" className="profile-dashboard-btn">
+                  {language === 'EN' ? 'Edit Profile' : 'تعديل الملف الشخصي'}
+                  <i className="bi bi-pencil ms-2"></i>
+                </Link>
               </div>
             </div>
 
@@ -250,12 +233,10 @@ function CustomerProfile({ language }) {
 
                 {/* ================= MANAGE ADDRESSES ================= */}
 
-                {isLoggedIn && (
-                  <Link to="/addresses" className="profile-dashboard-btn">
-                    {language === 'EN' ? 'Manage Addresses' : 'إدارة العناوين'}
-                    <i className="bi bi-plus-lg ms-2"></i>
-                  </Link>
-                )}
+                <Link to="/addresses" className="profile-dashboard-btn">
+                  {language === 'EN' ? 'Manage Addresses' : 'إدارة العناوين'}
+                  <i className="bi bi-plus-lg ms-2"></i>
+                </Link>
               </div>
             </div>
 
@@ -310,26 +291,24 @@ function CustomerProfile({ language }) {
 
             {/* ================= LOGOUT ================= */}
 
-            {isLoggedIn && (
-              <div className="col-12">
-                <div className="profile-logout text-center">
-                  <p>
-                    {language === 'EN'
-                      ? 'Finished with your account?'
-                      : 'هل انتهيت من استخدام حسابك؟'}
-                  </p>
+            <div className="col-12">
+              <div className="profile-logout text-center">
+                <p>
+                  {language === 'EN'
+                    ? 'Finished with your account?'
+                    : 'هل انتهيت من استخدام حسابك؟'}
+                </p>
 
-                  <button
-                    type="button"
-                    className="profile-logout-btn"
-                    onClick={handleLogout}
-                  >
-                    <i className="bi bi-box-arrow-right me-2"></i>
-                    {language === 'EN' ? 'Logout' : 'تسجيل الخروج'}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="profile-logout-btn"
+                  onClick={handleLogout}
+                >
+                  <i className="bi bi-box-arrow-right me-2"></i>
+                  {language === 'EN' ? 'Logout' : 'تسجيل الخروج'}
+                </button>
               </div>
-            )}
+            </div>
 
           </div>
         </div>

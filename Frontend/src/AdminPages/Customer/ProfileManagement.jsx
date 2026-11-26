@@ -63,22 +63,14 @@ function ProfileManagement({ language, type }) {
 
   // ================= LOGIN CHECK =================
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem('isLoggedIn') === 'true' &&
-    Boolean(sessionStorage.getItem('customerId'))
-  )
-
   useEffect(() => {
-    const loggedIn = sessionStorage.getItem('isLoggedIn') === 'true'
-    const customerId = sessionStorage.getItem('customerId')
+  const customerToken = sessionStorage.getItem('customerToken')
+  const customerId = sessionStorage.getItem('customerId')
 
-    if (!loggedIn || !customerId) {
-      setIsLoggedIn(false)
-      navigate('/login', { replace: true })
-    } else {
-      setIsLoggedIn(true)
-    }
-  }, [navigate])
+  if (!customerToken || !customerId) {
+    navigate('/login', { replace: true })
+  }
+}, [navigate])
 
   const [section, setSection] = useState(type || 'profile')
   const [addresses, setAddresses] = useState([])

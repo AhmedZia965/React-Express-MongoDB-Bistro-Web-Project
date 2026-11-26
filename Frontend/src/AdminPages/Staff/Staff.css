@@ -1222,14 +1222,14 @@
 .staff-profile-details label {
   font-weight: 600;
   margin-bottom: 7px;
-  color: #333;
+  color: #fefbfb;
 }
 
 .staff-profile-details input {
   padding: 11px 14px;
   border: 1px solid #ddd;
   border-radius: 8px;
-  background-color: #f8f8f8;
+  background-color: #333;
   color: #555;
   cursor: default;
 }
@@ -1240,5 +1240,6 @@
 }
 
 .staff-profile-details input[readonly] {
-  background-color: #f8f8f8;
-}
+  color: #fefbfb;  
+  background-color: #333;
+  font-weight: bold;}

@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -82,24 +83,29 @@ const emptyAddress = {
 
 function Addresses({ language }) {
   const t = (en, ar) => (language === 'EN' ? en : ar)
+  const navigate = useNavigate()
 
   const [addresses, setAddresses] = useState([])
   const [editIndex, setEditIndex] = useState(null)
 
   // Load the logged-in customer's addresses
   useEffect(() => {
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
 
-    if (customerId) {
-      getCustomerAddressesAxiosFunction(customerId)
-        .then((response) => {
-          setAddresses(response.data)
-        })
-        .catch((error) => {
-          console.error('Error retrieving addresses:', error)
-        })
+    if (!customerToken || !customerId) {
+      navigate('/login', { replace: true })
+      return
     }
-  }, [])
+
+    getCustomerAddressesAxiosFunction(customerId)
+      .then((response) => {
+        setAddresses(response.data)
+      })
+      .catch((error) => {
+        console.error('Error retrieving addresses:', error)
+      })
+  }, [navigate])
 
   const {
     register,
@@ -114,10 +120,11 @@ function Addresses({ language }) {
 
   // Save the complete address list to MongoDB
   async function saveAddresses(updated) {
+    const customerToken = sessionStorage.getItem('customerToken')
     const customerId = sessionStorage.getItem('customerId')
 
-    if (!customerId) {
-      alert(t('Please log in first.', 'يرجى تسجيل الدخول أولاً.'))
+    if (!customerToken || !customerId) {
+      navigate('/login', { replace: true })
       return false
     }
 

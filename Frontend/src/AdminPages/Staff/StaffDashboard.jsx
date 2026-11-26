@@ -12,7 +12,6 @@ function StaffDashboard({ language, setLanguage }) {
 
   // Handles staff logout
   function handleLogout() {
-    sessionStorage.removeItem('staffLoggedIn')
     sessionStorage.removeItem('staffId')
     sessionStorage.removeItem('staffEmail')
     sessionStorage.removeItem('staffToken')

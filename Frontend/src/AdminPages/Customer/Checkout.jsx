@@ -90,13 +90,12 @@ function Checkout() {
         }
     });
 
-    // Check login and get saved addresses
+    // Check customer token and get saved addresses
     useEffect(() => {
-        if (
-            sessionStorage.getItem("isLoggedIn") !== "true" ||
-            !customerId
-        ) {
-            navigate("/login");
+        const customerToken = sessionStorage.getItem("customerToken");
+
+        if (!customerToken || !customerId) {
+            navigate("/login", { replace: true });
             setLoadingAddresses(false);
             return;
         }
@@ -201,11 +200,10 @@ function Checkout() {
 
     // Handle valid checkout form submission
     function handleCheckout(data) {
-        if (
-            sessionStorage.getItem("isLoggedIn") !== "true" ||
-            !customerId
-        ) {
-            navigate("/login");
+        const customerToken = sessionStorage.getItem("customerToken");
+
+        if (!customerToken || !customerId) {
+            navigate("/login", { replace: true });
             return;
         }
 
