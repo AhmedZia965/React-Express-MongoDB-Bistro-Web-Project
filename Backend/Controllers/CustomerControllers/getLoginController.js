@@ -1,6 +1,6 @@
 import Customer from "../../models/customer.js";
 import bcrypt from "bcrypt";
-import { generateToken } from "../../Utils/tokens.js";
+import { generateToken } from "../../utils/tokens.js";
 
 export const customerLoginController = (req, res) => {
   const { phone, password } = req.body;

@@ -1,17 +1,17 @@
 
 import express from "express";
 
-import { customerController } from "../controllers/CustomerControllers/addCustomerController.js";
-import { customerLoginController } from "../controllers/CustomerControllers/getLoginController.js";
-import { getCustomerProfileController } from "../controllers/CustomerControllers/getProfileController.js.js";
-import { getCustomerAddressesController } from "../controllers/CustomerControllers/getAddressesController.js";
-import { saveCustomerAddressesController } from "../controllers/CustomerControllers/updateAddressesController.js.js";
-import { addCustomerFeedbackController } from "../controllers/CustomerControllers/addFeedbackController.js.js";
+import { customerController } from "../Controllers/CustomerControllers/addCustomerController.js";
+import { customerLoginController } from "../Controllers/CustomerControllers/getLoginController.js";
+import { getCustomerProfileController } from "../Controllers/CustomerControllers/getProfileController.js.js";
+import { getCustomerAddressesController } from "../Controllers/CustomerControllers/getAddressesController.js";
+import { saveCustomerAddressesController } from "../Controllers/CustomerControllers/updateAddressesController.js.js";
+import { addCustomerFeedbackController } from "../Controllers/CustomerControllers/addFeedbackController.js.js";
 
-import { updateCustomerController } from "../controllers/CustomerControllers/updateCustomerController.js";
-import { updateCustomerPasswordController } from "../controllers/CustomerControllers/updateCustomerPasswordController.js";
-import { deleteAddressController } from "../controllers/CustomerControllers/deleteAddressController.js";
-import { deleteCustomerController } from "../controllers/CustomerControllers/deleteCustomerController.js";
+import { updateCustomerController } from "../Controllers/CustomerControllers/updateCustomerController.js";
+import { updateCustomerPasswordController } from "../Controllers/CustomerControllers/updateCustomerPasswordController.js";
+import { deleteAddressController } from "../Controllers/CustomerControllers/deleteAddressController.js";
+import { deleteCustomerController } from "../Controllers/CustomerControllers/deleteCustomerController.js";
 
 import { verifyToken, authorizeRole } from "../middleware/authMiddleware.js";
 

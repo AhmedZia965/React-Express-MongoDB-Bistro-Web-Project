@@ -1,6 +1,6 @@
 import Admin from "../../models/admin.js";
 import bcrypt from "bcrypt";
-import { generateToken } from "../../Utils/tokens.js";
+import { generateToken } from "../../utils/tokens.js";
 
 export async function adminLogin(req, res) {
     try {

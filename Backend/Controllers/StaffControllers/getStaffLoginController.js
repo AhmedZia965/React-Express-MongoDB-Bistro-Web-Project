@@ -1,6 +1,6 @@
-import Staff from "../../models/Staff.js";
+import Staff from "../../models/staff.js";
 import bcrypt from "bcrypt";
-import { generateToken } from "../../Utils/tokens.js";
+import { generateToken } from "../../utils/tokens.js";
 
 export function getStaffLoginController(req, res) {
 

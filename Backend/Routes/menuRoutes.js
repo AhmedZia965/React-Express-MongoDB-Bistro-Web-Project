@@ -1,10 +1,10 @@
 
 import express from "express";
 
-import { addMenuController } from "../controllers/MenuControllers/addMenuController.js";
-import { getMenuController } from "../controllers/MenuControllers/getMenuController.js";
-import { updateMenuController } from "../controllers/MenuControllers/updateMenuController.js";
-import { deleteMenuController } from "../controllers/MenuControllers/deleteMenuController.js";
+import { addMenuController } from "../Controllers/MenuControllers/addMenuController.js";
+import { getMenuController } from "../Controllers/MenuControllers/getMenuController.js";
+import { updateMenuController } from "../Controllers/MenuControllers/updateMenuController.js";
+import { deleteMenuController } from "../Controllers/MenuControllers/deleteMenuController.js";
 
 import { verifyToken, authorizeStaffRole } from "../middleware/authMiddleware.js";
 
