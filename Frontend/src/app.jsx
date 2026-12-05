@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 
 import './App.css'
@@ -9,12 +10,12 @@ import './AdminPages/Admin/CustomerManagement.css'
 import './AdminPages/Admin/OfferManagement.css'
 import './AdminPages/Admin/Dashboard.css'
 import './AdminPages/Admin/Adminlogin.css'
-import './AdminPages/Admin/StaffManagement.css'
+import './AdminPages/Admin/Staffmanagement.css'
 
 import { Outlet, useLocation } from 'react-router-dom'
 
-import Navbar from './components/Navbar'
-import LoadingDelay from './components/LoadingDelay'
+import Navbar from './Components/Navbar.jsx'
+import LoadingDelay from './Components/LoadingDelay.jsx'
 
 
 function App() {

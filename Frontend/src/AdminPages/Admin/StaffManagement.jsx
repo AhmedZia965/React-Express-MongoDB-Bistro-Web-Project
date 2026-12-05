@@ -1,5 +1,5 @@
 
-import '../Admin/StaffManagement.css'
+import './Staffmanagement.css'
 
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
