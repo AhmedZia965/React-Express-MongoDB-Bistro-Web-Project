@@ -3,24 +3,21 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 function StaffDashboard({ language, setLanguage }) {
 
   const navigate = useNavigate()
 
+  // Gets logout function from AuthContext
+  const { logout } = useAuth()
+
   const staffRole = sessionStorage.getItem('staffRole')
 
   // Handles staff logout
   function handleLogout() {
-    sessionStorage.removeItem('staffId')
-    sessionStorage.removeItem('staffEmail')
-    sessionStorage.removeItem('staffToken')
-    sessionStorage.removeItem('staffName')
-    sessionStorage.removeItem('employeeId')
-    sessionStorage.removeItem('staffRole')
-    sessionStorage.removeItem('staffWorkTime')
-
-    navigate('/staff-login')
+    logout()
+    navigate('/staff-login', { replace: true })
   }
 
   // ================= DASHBOARD CARDS =================

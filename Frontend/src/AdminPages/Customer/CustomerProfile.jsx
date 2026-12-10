@@ -2,9 +2,13 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getCustomerProfileAxiosFunction } from '../../Services/CustomerApi.js'
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 function CustomerProfile({ language }) {
   const navigate = useNavigate()
+
+  // Gets logout function from AuthContext
+  const { logout } = useAuth()
 
   // Stores customer details from the database
   const [customer, setCustomer] = useState(null)
@@ -34,8 +38,7 @@ function CustomerProfile({ language }) {
 
   // Handles logout
   function handleLogout() {
-    sessionStorage.removeItem('customerToken')
-    sessionStorage.removeItem('customerId')
+    logout()
 
     setCustomer(null)
 

@@ -1,3 +1,4 @@
+
 import Customer from "../../models/customer.js";
 import bcrypt from "bcrypt";
 import { generateToken } from "../../utils/tokens.js";
@@ -14,7 +15,13 @@ export const customerLoginController = (req, res) => {
         res.status(200).json({
           message: "Login successful",
           customerId: customer._id,
-          token: token
+          token: token,
+          customer: {
+            firstName: customer.firstName,
+            lastName: customer.lastName,
+            email: customer.email,
+            phone: customer.phone
+          }
         });
 
       } else {

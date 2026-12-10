@@ -40,7 +40,13 @@ export const customerController = async (req, res) => {
     res.status(201).json({
       message: "Customer added successfully",
       customerId: newCustomer._id,
-      token: token
+      token: token,
+      customer: {
+        firstName: newCustomer.firstName,
+        lastName: newCustomer.lastName,
+        email: newCustomer.email,
+        phone: newCustomer.phone
+      }
     });
 
   } catch (error) {

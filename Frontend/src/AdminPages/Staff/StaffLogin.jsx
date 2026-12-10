@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { staffLoginAxiosFunction } from '../../Services/StaffApi.js'
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
@@ -24,6 +25,8 @@ const staffLoginSchema = z.object({
 function StaffLogin({ language, setLanguage }) {
 
   const navigate = useNavigate()
+  const { login } = useAuth()
+
   const [loginError, setLoginError] = useState('')
 
   const {
@@ -48,14 +51,7 @@ function StaffLogin({ language, setLanguage }) {
 
       if (response.status === 200) {
 
-        sessionStorage.setItem('staffId', response.data.staffId)
-        sessionStorage.setItem('staffEmail', response.data.email)
-        sessionStorage.setItem('staffToken', response.data.token)
-
-        sessionStorage.setItem('staffName', response.data.name)
-        sessionStorage.setItem('employeeId', response.data.employeeId)
-        sessionStorage.setItem('staffRole', response.data.role)
-        sessionStorage.setItem('staffWorkTime', response.data.workTime)
+        login('staff', response.data)
 
         navigate('/staff-dashboard')
       }

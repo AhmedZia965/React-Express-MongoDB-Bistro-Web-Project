@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { loginAxiosFunction } from '../../Services/CustomerApi.js'
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 // Login validation rules
 const loginSchema = z.object({
@@ -23,6 +24,7 @@ const loginSchema = z.object({
 
 function CustomerLogin({ language }) {
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const {
     register,
@@ -38,9 +40,7 @@ function CustomerLogin({ language }) {
       const response = await loginAxiosFunction(data)
       console.log(response.data)
 
-      sessionStorage.setItem('isLoggedIn', 'true')
-      sessionStorage.setItem('customerId', response.data.customerId)
-      sessionStorage.setItem('customerToken', response.data.token)
+      login('customer', response.data)
 
       // Redirect to the landing page after successful login
       navigate('/')

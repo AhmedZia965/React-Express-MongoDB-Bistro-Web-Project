@@ -1,9 +1,11 @@
+
 import './Adminlogin.css'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { adminLoginAxiosFunction } from '../../Services/AdminApi.js'
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 // Admin login validation rules
 const adminLoginSchema = z.object({
@@ -22,6 +24,7 @@ function AdminLogin({ language, setLanguage }) {
 
   // Used to navigate to Admin Dashboard
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const {
     register,
@@ -32,20 +35,20 @@ function AdminLogin({ language, setLanguage }) {
   })
 
   // Handles Admin Login
-async function handleLogin(data) {
-  try {
-    const response = await adminLoginAxiosFunction(data)
+  async function handleLogin(data) {
+    try {
+      const response = await adminLoginAxiosFunction(data)
 
-    sessionStorage.setItem('adminToken', response.data.token)
+      login('admin', response.data)
 
-    alert(response.data.message)
+      alert(response.data.message)
 
-    navigate('/admin-dashboard')
+      navigate('/admin-dashboard')
 
-  } catch (error) {
-    alert(error.response?.data?.message || 'Admin login failed')
+    } catch (error) {
+      alert(error.response?.data?.message || 'Admin login failed')
+    }
   }
-}
 
   return (
 

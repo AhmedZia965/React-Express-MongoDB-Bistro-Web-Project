@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { addFeedbackAxiosFunction } from "../../Services/CustomerApi.js";
+import { useAuth } from '../../Context/AuthContext.jsx'
 
 // Feedback validation
 const feedbackSchema = z.object({
@@ -29,6 +30,8 @@ const feedbackSchema = z.object({
 function CustomerFeedback({ language }) {
   const navigate = useNavigate()
 
+  const { user, userRole } = useAuth()
+
   // Stores the selected experience
   const [experience, setExperience] = useState('')
 
@@ -37,13 +40,10 @@ function CustomerFeedback({ language }) {
 
   // Checks login status
   useEffect(() => {
-    const customerToken = sessionStorage.getItem('customerToken')
-    const customerId = sessionStorage.getItem('customerId')
-
-    if (!customerToken || !customerId) {
+    if (userRole !== 'customer' || !user?.id) {
       navigate('/login', { replace: true })
     }
-  }, [navigate])
+  }, [userRole, user, navigate])
 
   // React Hook Form
   const {
@@ -72,16 +72,13 @@ function CustomerFeedback({ language }) {
       return
     }
 
-    const customerToken = sessionStorage.getItem('customerToken')
-    const customerId = sessionStorage.getItem('customerId')
-
-    if (!customerToken || !customerId) {
+    if (userRole !== 'customer' || !user?.id) {
       navigate('/login', { replace: true })
       return
     }
 
     try {
-      await addFeedbackAxiosFunction(customerId, {
+      await addFeedbackAxiosFunction(user.id, {
         ...data,
         experience: experience
       })

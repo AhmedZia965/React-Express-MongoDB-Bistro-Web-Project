@@ -1,16 +1,19 @@
 
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../Context/AuthContext'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
 
 function StaffProfile({ language, setLanguage }) {
 
-  const staffName = sessionStorage.getItem('staffName')
-  const employeeId = sessionStorage.getItem('employeeId')
-  const staffEmail = sessionStorage.getItem('staffEmail')
-  const staffRole = sessionStorage.getItem('staffRole')
-  const staffWorkTime = sessionStorage.getItem('staffWorkTime')
+  const { user } = useAuth()
+
+  const staffName = user?.name
+  const employeeId = user?.employeeId
+  const staffEmail = user?.email
+  const staffRole = user?.staffRole
+  const staffWorkTime = user?.workTime
 
   return (
     <>

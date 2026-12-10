@@ -1,11 +1,10 @@
-
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useAuth } from '../../Context/AuthContext.jsx'
 import {
-  getCustomerProfileAxiosFunction,
   updateCustomerProfileAxiosFunction,
   updateCustomerPasswordAxiosFunction,
   getCustomerAddressesAxiosFunction,
@@ -60,17 +59,15 @@ const passwordSchema = z.object({
 
 function ProfileManagement({ language, type }) {
   const navigate = useNavigate()
+  const { user, userRole, logout, updateUser } = useAuth()
 
   // ================= LOGIN CHECK =================
 
   useEffect(() => {
-    const customerToken = sessionStorage.getItem('customerToken')
-    const customerId = sessionStorage.getItem('customerId')
-
-    if (!customerToken || !customerId) {
+    if (userRole !== 'customer' || !user?.id) {
       navigate('/login', { replace: true })
     }
-  }, [navigate])
+  }, [userRole, user, navigate])
 
   const [section, setSection] = useState(type || 'profile')
   const [addresses, setAddresses] = useState([])
@@ -101,35 +98,19 @@ function ProfileManagement({ language, type }) {
     }
   })
 
+  // Loads profile information from AuthContext
   useEffect(() => {
-    const customerToken = sessionStorage.getItem('customerToken')
-    const customerId = sessionStorage.getItem('customerId')
-
-    if (!customerToken || !customerId) return
-
-    getCustomerProfileAxiosFunction(customerId)
-      .then((response) => {
-        const customer = response.data.customer ?? response.data
-
-        resetProfile({
-          firstName: customer.firstName ?? '',
-          lastName: customer.lastName ?? '',
-          email: customer.email ?? '',
-          phone: customer.phone ?? ''
-        })
+    if (user) {
+      resetProfile({
+        firstName: user.firstName ?? '',
+        lastName: user.lastName ?? '',
+        email: user.email ?? '',
+        phone: user.phone ?? ''
       })
-      .catch((error) => {
-        console.error('Error retrieving profile:', error)
-        setErrorMessage(
-          language === 'EN'
-            ? 'Could not load your profile.'
-            : 'تعذر تحميل الملف الشخصي.'
-        )
-      })
-      .finally(() => {
-        setProfileLoading(false)
-      })
-  }, [resetProfile, language])
+
+      setProfileLoading(false)
+    }
+  }, [user, resetProfile])
 
   // ================= RETRIEVE ADDRESSES =================
 
@@ -176,6 +157,14 @@ function ProfileManagement({ language, type }) {
       const customer = response.data.customer ?? response.data
 
       resetProfile({
+        firstName: customer.firstName ?? data.firstName,
+        lastName: customer.lastName ?? data.lastName,
+        email: customer.email ?? data.email,
+        phone: customer.phone ?? data.phone
+      })
+
+      // Updates AuthContext and sessionStorage
+      updateUser({
         firstName: customer.firstName ?? data.firstName,
         lastName: customer.lastName ?? data.lastName,
         email: customer.email ?? data.email,
@@ -320,8 +309,7 @@ function ProfileManagement({ language, type }) {
     try {
       await deleteCustomerAccountAxiosFunction(customerId)
 
-      sessionStorage.removeItem('customerToken')
-      sessionStorage.removeItem('customerId')
+      logout()
 
       navigate('/', { replace: true })
     } catch (error) {
@@ -341,8 +329,7 @@ function ProfileManagement({ language, type }) {
   // ================= LOGOUT =================
 
   function handleLogout() {
-    sessionStorage.removeItem('customerToken')
-    sessionStorage.removeItem('customerId')
+    logout()
 
     navigate('/', { replace: true })
   }

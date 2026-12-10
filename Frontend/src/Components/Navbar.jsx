@@ -1,24 +1,15 @@
 
-import { useEffect, useState } from 'react'
 import '../App.css'
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../Context/AuthContext.jsx'
 
 function Navbar({ language, setLanguage }) {
 
   // Gets the current URL
   const location = useLocation()
 
-  // Stores the user's login status
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem('isLoggedIn') === 'true'
-  )
-
-  // Checks login status whenever the user navigates
-  useEffect(() => {
-    setIsLoggedIn(
-      sessionStorage.getItem('isLoggedIn') === 'true'
-    )
-  }, [location.pathname])
+  // Gets login status from AuthContext
+  const { isLoggedIn } = useAuth()
 
   // Checks current pages
   const isSignupPage = location.pathname === '/signup'

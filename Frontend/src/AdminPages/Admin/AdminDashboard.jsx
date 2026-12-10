@@ -2,6 +2,7 @@
 import '../Admin/Dashboard.css'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate, useOutletContext, useLocation } from 'react-router-dom'
+import { useAuth } from '../../Context/AuthContext.jsx'
 import {
   getStaffAxiosFunction,
   getCustomerFeedbackAxiosFunction
@@ -35,6 +36,9 @@ function AdminDashboard({ language }) {
   const navigate = useNavigate()
   const location = useLocation()
 
+  // Gets logout function from AuthContext
+  const { logout } = useAuth()
+
   // Shared DATA
   const [staff, setStaff] = useState([])
   const [customers, setCustomers] = useState([])
@@ -42,7 +46,7 @@ function AdminDashboard({ language }) {
 
   // Admin logout
   function handleLogout() {
-    sessionStorage.removeItem('adminToken')
+    logout()
     navigate('/admin-login', { replace: true })
   }
 
