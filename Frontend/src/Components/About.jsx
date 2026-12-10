@@ -1,3 +1,4 @@
+
 import '../App.css'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../Context/LanguageContext.jsx'
@@ -12,7 +13,7 @@ function About() {
 
       <div className="row align-items-center">
 
-        <div className="col-md-6">
+        <div className="col-6 col-md-6">
 
           <img
             src="/Cake2.jpg"
@@ -22,8 +23,7 @@ function About() {
 
         </div>
 
-
-        <div className="col-md-6">
+        <div className="col-6 col-md-6">
 
           <p className="sectionSubtitle">
 
@@ -33,7 +33,6 @@ function About() {
 
           </p>
 
-
           <h2 className="AboutTitle">
 
             {language === 'EN'
@@ -42,7 +41,6 @@ function About() {
 
           </h2>
 
-
           <p className="AboutText">
 
             {language === 'EN'
@@ -50,7 +48,6 @@ function About() {
               : 'مونارك بيسترو هو مكان يجمع بين الطعام اللذيذ والقهوة المميزة والأجواء الدافئة. نؤمن بأن كل وجبة يجب أن تكون أكثر من مجرد طعام، بل لحظة تستحق أن تُذكر.'}
 
           </p>
-
 
           <Link
             to="/learn-more"

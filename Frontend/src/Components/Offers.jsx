@@ -1,3 +1,4 @@
+
 import '../App.css'
 import { useLanguage } from '../Context/LanguageContext.jsx'
 
@@ -30,6 +31,7 @@ function Offers() {
   ]
 
   return (
+
     <section className="container py-5">
 
       <div className="text-center mb-5">
@@ -52,7 +54,7 @@ function Offers() {
 
         {offers.map((offer, index) => (
 
-          <div className="col-md-4" key={index}>
+          <div className="col-6 col-md-4" key={index}>
 
             <div className="offerCard text-center p-4">
 
@@ -79,6 +81,7 @@ function Offers() {
       </div>
 
     </section>
+
   )
 }
 

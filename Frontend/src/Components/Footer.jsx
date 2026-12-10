@@ -1,3 +1,4 @@
+
 import '../App.css'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../Context/LanguageContext.jsx'
@@ -7,13 +8,14 @@ function Footer() {
   const { language } = useLanguage()
 
   return (
+
     <footer className="bg-dark pt-5 pb-4">
 
       <div className="container text-center text-md-start">
 
         <div className="row">
 
-          <div className="col-md-4">
+          <div className="col-4 col-md-4">
 
             <h5>
               {language === 'EN'
@@ -30,7 +32,7 @@ function Footer() {
           </div>
 
 
-          <div className="col-md-4 MenuLinks">
+          <div className="col-4 col-md-4 MenuLinks">
 
             <h5>
               {language === 'EN'
@@ -81,7 +83,7 @@ function Footer() {
           </div>
 
 
-          <div className="col-md-4 CafeLinks">
+          <div className="col-4 col-md-4 CafeLinks">
 
             <h5>
               {language === 'EN'
@@ -124,6 +126,7 @@ function Footer() {
       </div>
 
     </footer>
+
   )
 }
 

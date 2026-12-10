@@ -1,3 +1,4 @@
+
 import '../App.css'
 import { useLanguage } from '../Context/LanguageContext.jsx'
 
@@ -36,20 +37,23 @@ function Menu() {
   ]
 
   return (
+
     <section className="container py-5">
 
       <div className="text-center mb-5">
 
         <p className="sectionSubtitle">
-          {language === 'EN'
-            ? 'OUR MENU'
-            : 'قائمتنا'}
+
+          {language === 'EN' ? 'OUR MENU' : 'قائمتنا'}
+
         </p>
 
         <h2 className="sectionTitle">
+
           {language === 'EN'
             ? 'Something for Every Taste'
             : 'شيء يناسب كل ذوق'}
+
         </h2>
 
       </div>
@@ -58,7 +62,7 @@ function Menu() {
 
         {menuItems.map((item, index) => (
 
-          <div className="col-md-4" key={index}>
+          <div className="col-6 col-md-4" key={index}>
 
             <div className="menuCard">
 
@@ -71,9 +75,7 @@ function Menu() {
               <div className="p-4">
 
                 <h3>
-                  {language === 'EN'
-                    ? item.nameEN
-                    : item.nameAR}
+                  {language === 'EN' ? item.nameEN : item.nameAR}
                 </h3>
 
                 <p>
@@ -97,6 +99,7 @@ function Menu() {
       </div>
 
     </section>
+
   )
 }
 

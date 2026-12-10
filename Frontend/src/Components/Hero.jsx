@@ -1,3 +1,4 @@
+
 import '../App.css'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../Context/LanguageContext.jsx'
@@ -7,9 +8,14 @@ function Hero() {
   const { language } = useLanguage()
 
   return (
-    <div className="text-center hero">
 
-      <img src="/DarkCake.jpg" className="FirstImage" alt="Burger" />
+    <div className="hero">
+
+      <img
+        src="/DarkCake.jpg"
+        className="FirstImage"
+        alt="Burger"
+      />
 
       <div className="heroText">
 
@@ -66,6 +72,7 @@ function Hero() {
       </div>
 
     </div>
+
   )
 }
 
