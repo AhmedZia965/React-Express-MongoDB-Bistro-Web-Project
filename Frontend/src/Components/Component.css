@@ -1,7 +1,7 @@
+
 /* =========================================================
    1. NAVBAR
    ========================================================= */
-
 
 /* ================= NAVBAR - CSS ================= */
 
@@ -30,9 +30,6 @@
     color: #C98F9A !important;
 }
 
-
-/* ================= LOGIN BUTTON ================= */
-
 .Loginbtn {
     margin-top: 8px;
     background-color: transparent;
@@ -51,9 +48,6 @@
     background-color: #F5F0E6;
     color: #C98F9A;
 }
-
-
-/* ================= SIGNUP BUTTON ================= */
 
 .Signupbtn {
     margin-top: 8px;
@@ -75,15 +69,9 @@
     border-color: #F5F0E6;
 }
 
-
-/* ================= NAVBAR ITEM SPACING ================= */
-
 .navbar-nav .nav-item {
     margin-left: 5px;
 }
-
-
-/* ================= LANGUAGE DROPDOWN ================= */
 
 .navbar-nav.ms-auto .dropdown {
     margin-left: 0;
@@ -92,9 +80,6 @@
 .bi-globe {
     color: white !important;
 }
-
-
-/* ================= MOBILE NAVBAR BUTTON ================= */
 
 .navbar-toggler {
     border: 1px solid #C98F9A !important;
@@ -107,7 +92,6 @@
 .navbar-toggler-icon {
     filter: invert(1);
 }
-
 
 /* ================= NAVBAR RESPONSIVE ================= */
 
@@ -145,11 +129,7 @@
         margin-top: 5px;
         margin-bottom: 5px;
     }
-
 }
-
-
-/* ================= NAVBAR SMALLER SCREENS ================= */
 
 @media (max-width: 576px) {
 
@@ -160,11 +140,7 @@
     .navbar {
         padding: 10px;
     }
-
 }
-
-
-/* ================= NAVBAR RESPONSIVE - 1200PX ================= */
 
 @media (max-width: 1200px) {
 
@@ -177,16 +153,12 @@
     .navbar-nav .nav-item {
         margin-left: 3px;
     }
-
 }
 
 
 /* =========================================================
    2. HERO
    ========================================================= */
-
-
-/* ================= HERO IMAGE - CSS ================= */
 
 .FirstImage {
     filter: brightness(80%);
@@ -202,9 +174,6 @@
     width: 100%;
     text-align: center;
 }
-
-
-/* ================= HERO TEXT - CSS ================= */
 
 .heroText {
     position: absolute;
@@ -237,8 +206,7 @@
     max-width: 400px;
 }
 
-
-/* ================= HERO BUTTONS - CSS ================= */
+/* ================= HERO BUTTONS ================= */
 
 .LearnMoreBtn {
     border: 1px solid #F5F0E6 !important;
@@ -273,8 +241,7 @@
     transition: 0.3s;
 }
 
-
-/* ================= CHEF SPECIAL - CSS ================= */
+/* ================= CHEF SPECIAL ================= */
 
 .ChefSpecial {
     position: absolute;
@@ -292,9 +259,6 @@
 /* =========================================================
    3. OFFERS
    ========================================================= */
-
-
-/* ================= OFFERS - CSS ================= */
 
 .sectionSubtitle {
     color: #C98F9A;
@@ -344,9 +308,6 @@
    4. MENU
    ========================================================= */
 
-
-/* ================= MENU - CSS ================= */
-
 .menuCard {
     background-color: #151515;
     border: 1px solid #800020;
@@ -389,9 +350,6 @@
    5. ABOUT
    ========================================================= */
 
-
-/* ================= ABOUT - CSS ================= */
-
 .AboutImage {
     width: 100%;
     height: 350px;
@@ -421,9 +379,6 @@
    6. FOOTER
    ========================================================= */
 
-
-/* ================= FOOTER - CSS ================= */
-
 footer {
     background-color: #0D0D0D !important;
     color: #F5F0E6;
@@ -448,9 +403,6 @@ footer {
    7. REWARDS
    ========================================================= */
 
-
-/* ================= REWARDS PAGE - CSS ================= */
-
 .rewards-page {
     min-height: calc(100vh - 100px);
     background-color: #212121;
@@ -458,9 +410,6 @@ footer {
     padding-top: 60px;
     padding-bottom: 60px;
 }
-
-
-/* ================= REWARDS HEADING ================= */
 
 .rewards-heading {
     margin-bottom: 50px;
@@ -485,9 +434,6 @@ footer {
     margin-top: 12px;
 }
 
-
-/* ================= POINT VALUE ================= */
-
 .reward-value {
     display: inline-flex;
     align-items: center;
@@ -508,9 +454,6 @@ footer {
     color: #F5F0E6;
     font-size: 15px;
 }
-
-
-/* ================= HOW IT WORKS ================= */
 
 .reward-card {
     background-color: #151515;
@@ -554,9 +497,6 @@ footer {
     margin-bottom: 0;
 }
 
-
-/* ================= REWARD ITEMS SECTION ================= */
-
 .rewards-section {
     margin-top: 20px;
 }
@@ -570,9 +510,6 @@ footer {
 .rewards-section p {
     color: #77716B;
 }
-
-
-/* ================= REWARD ITEM CARDS ================= */
 
 .reward-item-card {
     display: flex;
@@ -627,9 +564,6 @@ footer {
     white-space: nowrap;
 }
 
-
-/* ================= REWARDS LOGIN ================= */
-
 .rewards-login {
     background: linear-gradient(145deg, #2A151D, #111111);
     border: 1px solid #4A2832;
@@ -683,9 +617,6 @@ footer {
     color: #212121;
 }
 
-
-/* ================= REWARDS MOBILE ================= */
-
 @media (max-width: 576px) {
 
     .rewards-page {
@@ -721,13 +652,12 @@ footer {
         padding: 30px 20px;
         margin-top: 35px;
     }
-
 }
 
 
-
-
-/* ================= MAIN MENU ================= */
+/* =========================================================
+   8. MAIN MENU
+   ========================================================= */
 
 .main-menu-page {
     background-color: #212121;
@@ -736,8 +666,6 @@ footer {
     padding-top: 60px;
     padding-bottom: 60px;
 }
-
-/* ================= MENU HEADING ================= */
 
 .main-menu-heading {
     margin-bottom: 45px;
@@ -762,8 +690,6 @@ footer {
     margin-top: 10px;
 }
 
-/* ================= ALLERGEN WARNING ================= */
-
 .main-menu-warning {
     clear: both;
     background-color: #2A151D;
@@ -776,8 +702,6 @@ footer {
     line-height: 1.6;
 }
 
-/* ================= MENU LAYOUT ================= */
-
 .main-menu-layout {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
@@ -785,8 +709,6 @@ footer {
     margin-bottom: 30px;
     align-items: start;
 }
-
-/* ================= MENU CATEGORIES ================= */
 
 .main-menu-categories {
     background-color: #151515;
@@ -839,8 +761,6 @@ footer {
     font-size: 9px;
 }
 
-/* ================= SELECTED CATEGORY ================= */
-
 .main-menu-selected {
     background-color: #151515;
     border: 1px solid #302026;
@@ -871,8 +791,6 @@ footer {
     text-align: center;
 }
 
-/* ================= MENU ITEM GRID ================= */
-
 .main-menu-selected-content > .row {
     width: 100%;
     margin: 0;
@@ -885,8 +803,6 @@ footer {
     display: flex;
     min-width: 0;
 }
-
-/* ================= MENU ITEM CARDS ================= */
 
 .main-menu-selected .card {
     display: flex;
@@ -907,8 +823,6 @@ footer {
     border-color: #C98F9A;
 }
 
-/* ================= MENU ITEM IMAGE ================= */
-
 .main-menu-selected .card-img-top {
     display: block;
     width: 100%;
@@ -916,8 +830,6 @@ footer {
     object-fit: cover;
     border-bottom: 1px solid #3A292F;
 }
-
-/* ================= MENU ITEM DETAILS ================= */
 
 .main-menu-selected .card-body {
     display: flex;
@@ -950,8 +862,6 @@ footer {
     font-size: 17px;
 }
 
-/* ================= ITEM AVAILABILITY ================= */
-
 .main-menu-selected .text-success {
     color: #86C99A !important;
     font-size: 13px;
@@ -961,8 +871,6 @@ footer {
     color: #E58A96 !important;
     font-size: 13px;
 }
-
-/* ================= ADD TO CART BUTTON ================= */
 
 .main-menu-selected .btn-primary {
     background-color: #C98F9A;
@@ -980,8 +888,6 @@ footer {
     border-color: #F5F0E6;
     color: #212121;
 }
-
-/* ================= CART BUTTON ================= */
 
 .main-menu-cart-btn {
     display: inline-flex;
@@ -1040,9 +946,10 @@ footer {
     line-height: 1;
 }
 
-/* ================= TABLET LAYOUT ================= */
+/* TABLET */
 
 @media (max-width: 991px) {
+
     .main-menu-layout {
         grid-template-columns: 210px minmax(0, 1fr);
         gap: 20px;
@@ -1057,9 +964,10 @@ footer {
     }
 }
 
-/* ================= MOBILE LAYOUT ================= */
+/* MOBILE */
 
 @media (max-width: 767px) {
+
     .main-menu-page {
         padding-top: 40px;
         padding-bottom: 40px;
@@ -1116,14 +1024,9 @@ footer {
 }
 
 
-
-
 /* =========================================================
    9. PROFILE MANAGEMENT
    ========================================================= */
-
-
-/* ================= PROFILE MANAGEMENT PAGE ================= */
 
 .profile-management-page {
     background-color: #212121;
@@ -1132,9 +1035,6 @@ footer {
     padding-top: 60px;
     padding-bottom: 60px;
 }
-
-
-/* ================= PROFILE MANAGEMENT HEADING ================= */
 
 .profile-management-heading {
     margin-bottom: 40px;
@@ -1159,9 +1059,6 @@ footer {
     margin-top: 10px;
 }
 
-
-/* ================= MANAGEMENT OPTIONS ================= */
-
 .profile-management-options {
     display: flex;
     justify-content: center;
@@ -1169,9 +1066,6 @@ footer {
     margin-bottom: 30px;
     flex-wrap: wrap;
 }
-
-
-/* ================= MANAGEMENT OPTION ================= */
 
 .management-option {
     background-color: #151515;
@@ -1188,26 +1082,17 @@ footer {
     margin-right: 8px;
 }
 
-
-/* ================= MANAGEMENT OPTION HOVER ================= */
-
 .management-option:hover {
     background-color: #2A151D;
     color: #C98F9A;
     border-color: #4A2832;
 }
 
-
-/* ================= ACTIVE MANAGEMENT OPTION ================= */
-
 .management-option.active {
     background-color: #C98F9A;
     color: #212121;
     border-color: #C98F9A;
 }
-
-
-/* ================= PROFILE MANAGEMENT CARD ================= */
 
 .profile-management-card {
     background-color: #151515;
@@ -1217,9 +1102,6 @@ footer {
     margin: 0 auto;
     padding: 35px;
 }
-
-
-/* ================= CARD HEADING ================= */
 
 .profile-management-card h2 {
     color: #C98F9A;
@@ -1233,17 +1115,11 @@ footer {
     margin-bottom: 25px;
 }
 
-
-/* ================= FORM LABEL ================= */
-
 .profile-management-card .form-label {
     color: #F5F0E6;
     font-weight: 500;
     margin-bottom: 8px;
 }
-
-
-/* ================= FORM INPUT ================= */
 
 .profile-management-card .form-control {
     background-color: #111111;
@@ -1253,9 +1129,6 @@ footer {
     padding: 11px 12px;
 }
 
-
-/* ================= FORM INPUT FOCUS ================= */
-
 .profile-management-card .form-control:focus {
     background-color: #111111;
     color: #F5F0E6;
@@ -1263,15 +1136,9 @@ footer {
     box-shadow: none;
 }
 
-
-/* ================= TEXTAREA ================= */
-
 .profile-management-card textarea {
     resize: vertical;
 }
-
-
-/* ================= MANAGEMENT BUTTON ================= */
 
 .profile-management-btn {
     background-color: #C98F9A;
@@ -1285,24 +1152,15 @@ footer {
     cursor: pointer;
 }
 
-
-/* ================= MANAGEMENT BUTTON HOVER ================= */
-
 .profile-management-btn:hover {
     background-color: #F5F0E6;
     color: #212121;
     border-color: #F5F0E6;
 }
 
-
-/* ================= ORDER HISTORY ================= */
-
 .order-management-list {
     min-height: 100px;
 }
-
-
-/* ================= PROFILE MANAGEMENT MOBILE ================= */
 
 @media (max-width: 767px) {
 
@@ -1333,7 +1191,6 @@ footer {
     .profile-management-card h2 {
         font-size: 24px;
     }
-
 }
 
 
@@ -1341,18 +1198,12 @@ footer {
    10. LEARN MORE PAGE
    ========================================================= */
 
-
-/* ================= LEARN MORE PAGE ================= */
-
 .learn-more-page {
     background-color: #212121;
     color: #F5F0E6;
     min-height: calc(100vh - 80px);
     padding-bottom: 30px;
 }
-
-
-/* ================= LEARN MORE HERO ================= */
 
 .learn-more-header {
     background: linear-gradient(135deg, #0D0D0D, #2A151D);
@@ -1384,9 +1235,6 @@ footer {
     margin: 0 auto;
 }
 
-
-/* ================= ABOUT / STORY SECTION ================= */
-
 .learn-more-section {
     padding-top: 80px;
     padding-bottom: 70px;
@@ -1411,9 +1259,6 @@ footer {
     transform: scale(1.04);
 }
 
-
-/* ================= STORY TEXT ================= */
-
 .learn-more-small-title {
     display: inline-block;
     color: #C98F9A;
@@ -1436,9 +1281,6 @@ footer {
     line-height: 1.9;
     margin-bottom: 15px;
 }
-
-
-/* ================= STORY FEATURE CARDS ================= */
 
 .learn-feature {
     display: flex;
@@ -1479,9 +1321,6 @@ footer {
     margin-bottom: 0;
 }
 
-
-/* ================= MONARCH EXPERIENCE ================= */
-
 .learn-experience {
     padding-top: 55px;
     padding-bottom: 70px;
@@ -1503,9 +1342,6 @@ footer {
     max-width: 750px;
     margin: 0 auto;
 }
-
-
-/* ================= EXPERIENCE CARDS ================= */
 
 .experience-card {
     background-color: #151515;
@@ -1557,9 +1393,6 @@ footer {
     margin-bottom: 0;
 }
 
-
-/* ================= FINAL MESSAGE ================= */
-
 .learn-more-final {
     background: linear-gradient(135deg, #151515, #2A151D);
     border: 1px solid #4A2832;
@@ -1590,9 +1423,6 @@ footer {
     margin: 0 auto;
 }
 
-
-/* ================= LEARN MORE RESPONSIVE ================= */
-
 @media (max-width: 991px) {
 
     .learn-more-header {
@@ -1619,9 +1449,7 @@ footer {
     .learn-experience h2 {
         font-size: 30px;
     }
-
 }
-
 
 @media (max-width: 576px) {
 
@@ -1687,12 +1515,12 @@ footer {
     .learn-more-final p {
         font-size: 16px;
     }
-
 }
 
 
-
-/* ================= LOCATION PAGE ================= */
+/* =========================================================
+   11. LOCATION PAGE
+   ========================================================= */
 
 .location-page {
     background-color: #0D0D0D;
@@ -1727,8 +1555,6 @@ footer {
     line-height: 1.9;
     max-width: 680px;
 }
-
-/* ================= LOCATION CARDS ================= */
 
 .location-card {
     background: linear-gradient(145deg, #191919, #111111);
@@ -1798,8 +1624,6 @@ footer {
     color: #F5F0E6;
 }
 
-/* ================= OPENING HOURS ================= */
-
 .location-hours {
     margin-top: 25px;
 }
@@ -1824,8 +1648,6 @@ footer {
     color: #C98F9A;
     text-align: end;
 }
-
-/* ================= CONTACT SECTION ================= */
 
 .location-contact {
     background-color: #151313;
@@ -1859,8 +1681,6 @@ footer {
     margin-inline-end: 12px;
 }
 
-/* ================= LOCATION FOOTER ================= */
-
 .location-footer-text {
     color: #BDB8B0;
     font-size: 14px;
@@ -1872,9 +1692,8 @@ footer {
     margin-bottom: 12px;
 }
 
-/* ================= RESPONSIVE ================= */
-
 @media (max-width: 576px) {
+
     .location-card {
         padding: 25px 20px;
     }
@@ -1886,5 +1705,276 @@ footer {
 
     .location-contact {
         padding: 35px 18px;
+    }
+}
+
+
+/* =========================================================
+   12. GLOBAL MOBILE RESPONSIVENESS
+   ========================================================= */
+
+/* Prevent content from creating horizontal scrolling */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ================= TABLETS ================= */
+
+@media (max-width: 991px) {
+
+    .sectionTitle {
+        font-size: 29px;
+    }
+
+    .offerCard h3,
+    .menuCard h3 {
+        font-size: 21px;
+    }
+
+    .AboutImage {
+        height: 300px;
+    }
+}
+
+/* ================= MOBILE PHONES ================= */
+
+@media (max-width: 576px) {
+
+    .sectionSubtitle {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .sectionTitle {
+        font-size: 26px;
+    }
+
+    .offerCard {
+        padding: 20px;
+    }
+
+    .offerCard h3,
+    .menuCard h3 {
+        font-size: 20px;
+    }
+
+    .offerCard p,
+    .menuCard p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .MenuImage {
+        height: 190px;
+    }
+
+    .AboutImage {
+        height: 250px;
+    }
+
+    footer {
+        overflow-wrap: anywhere;
+    }
+
+    .reward-item-card {
+        min-width: 0;
+    }
+
+    .location-heading h1 {
+        font-size: 32px;
+    }
+
+    .location-description {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   13. HERO RESPONSIVE DESIGN
+   ========================================================= */
+
+/* ================= HERO TABLET ================= */
+
+@media (min-width: 577px) and (max-width: 991px) {
+
+    .hero {
+        overflow: hidden;
+    }
+
+    .FirstImage {
+        display: block;
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        object-position: center;
+        margin-top: 0;
+    }
+
+    .heroText {
+        top: 12%;
+        right: 5%;
+        max-width: 55%;
+    }
+
+    .welcomeText {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .heroText h1 {
+        font-size: clamp(28px, 4vw, 38px);
+        line-height: 1.2;
+    }
+
+    .heroText p {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .heroDescription {
+        font-size: 15px !important;
+        max-width: 100%;
+    }
+
+    .LearnMoreBtn,
+    .OrderBtn {
+        font-size: 14px;
+        padding: 8px 14px !important;
+    }
+
+    .ChefSpecial {
+        bottom: 18px;
+        right: 5%;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
+
+
+/* ================= HERO MOBILE ================= */
+
+@media (max-width: 576px) {
+
+    .hero {
+        position: relative;
+        width: 100%;
+        min-height: 480px;
+        overflow: hidden;
+        background-color: #0D0D0D;
+    }
+
+    .FirstImage {
+        display: block;
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+        object-position: center;
+        margin-top: 0;
+        filter: brightness(45%);
+    }
+
+    .heroText {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 450px;
+        text-align: center;
+        color: #F5F0E6;
+        z-index: 2;
+    }
+
+    .welcomeText {
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .heroText h1 {
+        font-size: clamp(25px, 7vw, 32px);
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .heroText p {
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    .heroDescription {
+        font-size: 14px !important;
+        max-width: 100%;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .LearnMoreBtn,
+    .OrderBtn {
+        display: inline-block;
+        padding: 9px 14px !important;
+        font-size: 13px !important;
+        margin: 5px 3px;
+    }
+
+    .ChefSpecial {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 11px;
+        text-align: center;
+        z-index: 3;
+    }
+}
+
+
+/* ================= VERY SMALL PHONES ================= */
+
+@media (max-width: 380px) {
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .FirstImage {
+        height: 450px;
+    }
+
+    .heroText {
+        width: 92%;
+    }
+
+    .heroText h1 {
+        font-size: 25px;
+    }
+
+    .heroText p {
+        font-size: 14px;
+    }
+
+    .heroDescription {
+        font-size: 13px !important;
+    }
+
+    .LearnMoreBtn,
+    .OrderBtn {
+        padding: 8px 11px !important;
+        font-size: 12px !important;
+    }
+
+    .ChefSpecial {
+        right: 10px;
+        bottom: 10px;
+        font-size: 10px;
+        padding: 7px 10px;
     }
 }

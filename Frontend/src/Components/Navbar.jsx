@@ -1,6 +1,7 @@
 
 import '../App.css'
 import { Link, useLocation } from 'react-router-dom'
+import { Collapse } from 'bootstrap'
 import { useAuth } from '../Context/AuthContext.jsx'
 import { useLanguage } from '../Context/LanguageContext.jsx'
 
@@ -19,6 +20,21 @@ function Navbar() {
   const isSignupPage = location.pathname === '/signup'
   const isLoginPage = location.pathname === '/login'
 
+  // Closes mobile navbar after selecting an option
+  function closeNavbar() {
+
+    const navbar = document.getElementById('navbarNav')
+
+    if (navbar && navbar.classList.contains('show')) {
+
+      const collapse = Collapse.getOrCreateInstance(navbar)
+
+      collapse.hide()
+
+    }
+
+  }
+
   return (
     <nav className="navbar navbar-expand-lg sticky-top">
 
@@ -28,6 +44,7 @@ function Navbar() {
         <Link
           className="navbar-brand"
           to="/"
+          onClick={closeNavbar}
         >
           {language === 'EN'
             ? 'Monarch Bistro'
@@ -57,7 +74,11 @@ function Navbar() {
 
             {/* Home */}
             <li className="nav-item">
-              <Link className="nav-link" to="/">
+              <Link
+                className="nav-link"
+                to="/"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Home' : 'الرئيسية'}
               </Link>
             </li>
@@ -65,7 +86,11 @@ function Navbar() {
 
             {/* Rewards */}
             <li className="nav-item">
-              <Link className="nav-link" to="/rewards">
+              <Link
+                className="nav-link"
+                to="/rewards"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Rewards' : 'المكافآت'}
               </Link>
             </li>
@@ -73,7 +98,11 @@ function Navbar() {
 
             {/* Menu */}
             <li className="nav-item">
-              <Link className="nav-link" to="/menu">
+              <Link
+                className="nav-link"
+                to="/menu"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Menu' : 'القائمة'}
               </Link>
             </li>
@@ -81,7 +110,11 @@ function Navbar() {
 
             {/* Location */}
             <li className="nav-item">
-              <Link className="nav-link" to="/location">
+              <Link
+                className="nav-link"
+                to="/location"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Location' : 'الموقع'}
               </Link>
             </li>
@@ -89,7 +122,11 @@ function Navbar() {
 
             {/* Feedback */}
             <li className="nav-item">
-              <Link className="nav-link" to="/feedback">
+              <Link
+                className="nav-link"
+                to="/feedback"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Feedback' : 'التقييمات'}
               </Link>
             </li>
@@ -97,7 +134,11 @@ function Navbar() {
 
             {/* Profile */}
             <li className="nav-item">
-              <Link className="nav-link" to="/profile">
+              <Link
+                className="nav-link"
+                to="/profile"
+                onClick={closeNavbar}
+              >
                 {language === 'EN' ? 'Profile' : 'الملف الشخصي'}
               </Link>
             </li>
@@ -116,6 +157,7 @@ function Navbar() {
                 <Link
                   to="/login"
                   className="Loginbtn"
+                  onClick={closeNavbar}
                   style={{
                     pointerEvents: isLoginPage ? 'none' : 'auto'
                   }}
@@ -136,6 +178,7 @@ function Navbar() {
                 <Link
                   to="/signup"
                   className="Signupbtn"
+                  onClick={closeNavbar}
                   style={{
                     pointerEvents: isSignupPage ? 'none' : 'auto'
                   }}
@@ -177,7 +220,10 @@ function Navbar() {
                   <button
                     className="dropdown-item"
                     type="button"
-                    onClick={() => setLanguage('EN')}
+                    onClick={() => {
+                      setLanguage('EN')
+                      closeNavbar()
+                    }}
                   >
                     {language === 'EN'
                       ? 'English'
@@ -191,7 +237,10 @@ function Navbar() {
                   <button
                     className="dropdown-item"
                     type="button"
-                    onClick={() => setLanguage('AR')}
+                    onClick={() => {
+                      setLanguage('AR')
+                      closeNavbar()
+                    }}
                   >
                     {language === 'EN'
                       ? 'Arabic'
