@@ -3,6 +3,7 @@ import '../Admin/Dashboard.css'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate, useOutletContext, useLocation } from 'react-router-dom'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 import {
   getStaffAxiosFunction,
   getCustomerFeedbackAxiosFunction
@@ -29,7 +30,9 @@ function StatCard({ icon, label, children, className }) {
 
 // ================= LAYOUT (sidebar + page area) =================
 
-function AdminDashboard({ language }) {
+function AdminDashboard() {
+
+  const { language } = useLanguage()
 
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
@@ -125,7 +128,7 @@ function AdminDashboard({ language }) {
       </div>
 
       <div className="admin-main">
-        <Outlet context={{ language, staff, setStaff, customers, setCustomers, offers, setOffers }} />
+        <Outlet context={{ staff, setStaff, customers, setCustomers, offers, setOffers }} />
       </div>
 
     </div>
@@ -141,7 +144,9 @@ export default AdminDashboard
 
 export function AdminHome() {
 
-  const { language, staff, offers } = useOutletContext()
+  const { staff, offers } = useOutletContext()
+  const { language } = useLanguage()
+
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
   // Show only active offers
@@ -237,7 +242,9 @@ export function AdminHome() {
 
 export function AdminReports() {
 
-  const { language, customers } = useOutletContext()
+  const { customers } = useOutletContext()
+  const { language } = useLanguage()
+
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
   // Calculate total feedback entries from all customers
@@ -289,7 +296,8 @@ export function AdminReports() {
 
 export function AdminSettings() {
 
-  const { language } = useOutletContext()
+  const { language } = useLanguage()
+
   const t = (en, ar) => (language === 'EN' ? en : ar)
 
   const themes = [

@@ -1,7 +1,10 @@
 import '../App.css'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Footer({ language }) {
+function Footer() {
+
+  const { language } = useLanguage()
 
   return (
     <footer className="bg-dark pt-5 pb-4">

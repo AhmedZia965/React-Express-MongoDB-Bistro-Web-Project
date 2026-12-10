@@ -1,3 +1,5 @@
+import { useLanguage } from '../Context/LanguageContext.jsx'
+
 function LoadingDelay() {
   return (
     <div className="loading-screen">

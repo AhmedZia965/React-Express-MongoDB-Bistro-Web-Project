@@ -4,8 +4,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
-function StaffDashboard({ language, setLanguage }) {
+function StaffDashboard() {
+
+  const { language, setLanguage } = useLanguage()
 
   const navigate = useNavigate()
 
@@ -101,8 +104,6 @@ function StaffDashboard({ language, setLanguage }) {
       {/* Staff Navbar */}
 
       <StaffNavbar
-        language={language}
-        setLanguage={setLanguage}
       />
 
 
@@ -235,7 +236,7 @@ function StaffDashboard({ language, setLanguage }) {
 
       {/* Staff Footer */}
 
-      <StaffFooter language={language} />
+      <StaffFooter />
 
     </>
 

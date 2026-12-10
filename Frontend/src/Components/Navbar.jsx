@@ -2,8 +2,12 @@
 import '../App.css'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext.jsx'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Navbar({ language, setLanguage }) {
+function Navbar() {
+
+  // Gets language from LanguageContext
+  const { language, setLanguage } = useLanguage()
 
   // Gets the current URL
   const location = useLocation()

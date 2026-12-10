@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useOutletContext } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { getCustomerAddressesAxiosFunction } from "../../Services/CustomerApi";
 import "./Checkout.css";
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // Checkout form validation rules
 const checkoutSchema = (isArabic) => z.object({
@@ -49,7 +50,7 @@ const checkoutSchema = (isArabic) => z.object({
 
 function Checkout() {
     const navigate = useNavigate();
-    const { language } = useOutletContext();
+    const { language } = useLanguage();
     const isArabic = language === "AR";
 
     // Get cart items

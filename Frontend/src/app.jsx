@@ -17,11 +17,13 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Components/Navbar.jsx'
 import LoadingDelay from './Components/LoadingDelay.jsx'
 
+import { useLanguage } from './Context/LanguageContext.jsx'
+
 
 function App() {
 
-  // Stores the selected language
-  const [language, setLanguage] = useState('EN')
+  // Gets language from LanguageContext
+  const { language } = useLanguage()
 
   // Controls whether the loading screen is shown
   const [loading, setLoading] = useState(true)
@@ -38,7 +40,7 @@ function App() {
     document.documentElement.dir = language === 'AR' ? 'rtl' : 'ltr'
   }, [language])
 
-  // Shows the loading screen for 2 seconds
+  // Shows the loading screen for 1.5 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false)
@@ -47,24 +49,17 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
-  // Shows Loading Screen first
   if (loading) {
     return <LoadingDelay />
   }
 
-  return (
-    <AppLayout
-      language={language}
-      setLanguage={setLanguage}
-    />
-  )
+  return <AppLayout />
 }
 
 
 // Controls the common layout of the application
-function AppLayout({ language, setLanguage }) {
+function AppLayout() {
 
-  // Gets the current URL
   const location = useLocation()
 
   // Checks if current page is Staff or Admin
@@ -78,15 +73,10 @@ function AppLayout({ language, setLanguage }) {
     <>
       {/* Customer Navbar is hidden on Staff and Admin pages */}
 
-      {!isStaffOrAdminPage && (
-        <Navbar
-          language={language}
-          setLanguage={setLanguage}
-        />
-      )}
+      {!isStaffOrAdminPage && <Navbar />}
 
-      {/* Sends language and setLanguage to the current route */}
-      <Outlet context={{ language, setLanguage }} />
+      {/* Displays the current route */}
+      <Outlet />
     </>
   )
 }

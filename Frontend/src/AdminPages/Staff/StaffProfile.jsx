@@ -1,11 +1,14 @@
 
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../Context/AuthContext'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
 
-function StaffProfile({ language, setLanguage }) {
+function StaffProfile() {
+
+  const { language, setLanguage } = useLanguage()
 
   const { user } = useAuth()
 
@@ -19,8 +22,6 @@ function StaffProfile({ language, setLanguage }) {
     <>
 
       <StaffNavbar
-        language={language}
-        setLanguage={setLanguage}
       />
 
       <div className="staff-dashboard-page">
@@ -142,7 +143,7 @@ function StaffProfile({ language, setLanguage }) {
 
       </div>
 
-      <StaffFooter language={language} />
+      <StaffFooter />
 
     </>
   )

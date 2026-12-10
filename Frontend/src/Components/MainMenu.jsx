@@ -2,9 +2,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMenuAxiosFunction } from '../Services/MenuApi'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 import './MainMenu.css'
 
-function MainMenu({ language }) {
+function MainMenu() {
+
+  const { language } = useLanguage()
 
   // Stores the currently selected menu category
   const [category, setCategory] = useState('Burgers')

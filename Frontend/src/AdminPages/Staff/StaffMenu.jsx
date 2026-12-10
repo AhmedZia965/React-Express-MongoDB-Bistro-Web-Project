@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 import {
   getMenuAxiosFunction,
@@ -57,7 +58,9 @@ const menuItemSchema = z.object({
     .max(200, 'Description cannot exceed 200 characters')
 })
 
-function StaffMenu({ language, setLanguage }) {
+function StaffMenu() {
+
+  const { language, setLanguage } = useLanguage()
 
   // Stores menu items from MongoDB
   const [menuItems, setMenuItems] = useState([])
@@ -248,8 +251,6 @@ function StaffMenu({ language, setLanguage }) {
     <>
       {/* Staff Navbar */}
       <StaffNavbar
-        language={language}
-        setLanguage={setLanguage}
       />
 
       <div className="staff-menu-page">
@@ -659,7 +660,7 @@ function StaffMenu({ language, setLanguage }) {
       </div>
 
       {/* Staff Footer */}
-      <StaffFooter language={language} />
+      <StaffFooter />
 
     </>
   )

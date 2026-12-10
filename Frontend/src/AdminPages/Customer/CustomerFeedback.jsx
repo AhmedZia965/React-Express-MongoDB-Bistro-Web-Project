@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { addFeedbackAxiosFunction } from "../../Services/CustomerApi.js";
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // Feedback validation
 const feedbackSchema = z.object({
@@ -27,7 +28,9 @@ const feedbackSchema = z.object({
     .max(300, 'Feedback cannot exceed 300 characters')
 })
 
-function CustomerFeedback({ language }) {
+function CustomerFeedback() {
+
+  const { language } = useLanguage()
   const navigate = useNavigate()
 
   const { user, userRole } = useAuth()

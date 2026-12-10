@@ -1,12 +1,13 @@
 
 import { useState } from "react";
-import { Link, useNavigate, useOutletContext } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Cart.css";
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 function Cart() {
 
     const navigate = useNavigate();
-    const { language } = useOutletContext();
+    const { language } = useLanguage();
     const isArabic = language === "AR";
 
     // Get saved cart items

@@ -1,6 +1,9 @@
 import '../App.css'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Menu({ language }) {
+function Menu() {
+
+  const { language } = useLanguage()
 
   const menuItems = [
     {

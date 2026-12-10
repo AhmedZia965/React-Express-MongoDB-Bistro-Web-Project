@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import { staffLoginAxiosFunction } from '../../Services/StaffApi.js'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
@@ -22,7 +23,9 @@ const staffLoginSchema = z.object({
     .min(8, 'Password must have at least 8 characters')
 })
 
-function StaffLogin({ language, setLanguage }) {
+function StaffLogin() {
+
+  const { language, setLanguage } = useLanguage()
 
   const navigate = useNavigate()
   const { login } = useAuth()
@@ -71,8 +74,6 @@ function StaffLogin({ language, setLanguage }) {
 
       {/* Staff Navbar */}
       <StaffNavbar
-        language={language}
-        setLanguage={setLanguage}
       />
 
       <div className="staff-login-page">
@@ -193,7 +194,7 @@ function StaffLogin({ language, setLanguage }) {
       </div>
 
       {/* Staff Footer */}
-      <StaffFooter language={language} />
+      <StaffFooter />
 
     </>
   )

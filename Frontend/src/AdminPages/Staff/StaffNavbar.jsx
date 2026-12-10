@@ -1,6 +1,9 @@
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
-function StaffNavbar({ language, setLanguage }) {
+function StaffNavbar() {
+
+  const { language, setLanguage } = useLanguage()
 
   const navigate = useNavigate()
 

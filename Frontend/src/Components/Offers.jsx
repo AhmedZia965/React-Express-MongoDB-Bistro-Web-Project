@@ -1,6 +1,9 @@
 import '../App.css'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Offers({ language }) {
+function Offers() {
+
+  const { language } = useLanguage()
 
   const offers = [
     {

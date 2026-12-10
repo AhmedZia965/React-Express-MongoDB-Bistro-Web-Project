@@ -1,7 +1,9 @@
 
 import "./Component.css";
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Location({ language = "EN" }) {
+function Location() {
+    const { language } = useLanguage();
     const isArabic = language === "AR";
 
     return (

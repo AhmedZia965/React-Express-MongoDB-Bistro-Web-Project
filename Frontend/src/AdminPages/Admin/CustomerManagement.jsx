@@ -1,13 +1,13 @@
 
 import '../Admin/CustomerManagement.css'
 import { useEffect, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
 import { getCustomerFeedbackAxiosFunction } from '../../Services/AdminApi.js'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // customers comes from AdminDashboard (the dashboard shows the total too)
 function CustomerManagement() {
 
-  const { language } = useOutletContext()
+  const { language } = useLanguage()
   const [customers, setCustomers] = useState([])
 
   const t = (en, ar) => (language === 'EN' ? en : ar)

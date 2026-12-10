@@ -1,7 +1,10 @@
 import '../App.css'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Hero({ language }) {
+function Hero() {
+
+  const { language } = useLanguage()
 
   return (
     <div className="text-center hero">

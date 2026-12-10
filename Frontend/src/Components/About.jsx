@@ -1,7 +1,10 @@
 import '../App.css'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function About({ language }) {
+function About() {
+
+  const { language } = useLanguage()
 
   return (
 

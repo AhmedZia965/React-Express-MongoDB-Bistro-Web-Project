@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 import {
   updateCustomerProfileAxiosFunction,
   updateCustomerPasswordAxiosFunction,
@@ -57,7 +58,9 @@ const passwordSchema = z.object({
   }
 )
 
-function ProfileManagement({ language, type }) {
+function ProfileManagement({ type }) {
+
+  const { language } = useLanguage()
   const navigate = useNavigate()
   const { user, userRole, logout, updateUser } = useAuth()
 

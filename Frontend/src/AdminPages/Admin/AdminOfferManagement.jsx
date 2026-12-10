@@ -5,6 +5,7 @@ import { useOutletContext } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 import {
   getOffersAxiosFunction,
@@ -46,7 +47,8 @@ const emptyOffer = {
 
 function AdminOfferManagement() {
 
-  const { language, offers, setOffers } = useOutletContext()
+  const { language } = useLanguage()
+  const { offers, setOffers } = useOutletContext()
 
   const t = (en, ar) => (language === 'EN' ? en : ar)
 

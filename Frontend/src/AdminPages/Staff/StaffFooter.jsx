@@ -1,4 +1,8 @@
-function StaffFooter({ language }) {
+import { useLanguage } from '../../Context/LanguageContext.jsx'
+
+function StaffFooter() {
+
+  const { language } = useLanguage()
 
   return (
 

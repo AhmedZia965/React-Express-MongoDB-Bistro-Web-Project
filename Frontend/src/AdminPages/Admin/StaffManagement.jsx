@@ -2,10 +2,10 @@
 import './Staffmanagement.css'
 
 import { useEffect, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 import {
   getStaffAxiosFunction,
@@ -109,7 +109,7 @@ const emptyForm = {
 
 function StaffManagement() {
 
-  const { language } = useOutletContext()
+  const { language } = useLanguage()
 
   // This state displays the records fetched from MongoDB.
   const [staff, setStaff] = useState([])

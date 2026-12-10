@@ -3,8 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getCustomerProfileAxiosFunction } from '../../Services/CustomerApi.js'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
-function CustomerProfile({ language }) {
+function CustomerProfile() {
+
+  const { language } = useLanguage()
   const navigate = useNavigate()
 
   // Gets logout function from AuthContext

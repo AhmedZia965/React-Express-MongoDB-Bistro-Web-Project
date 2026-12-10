@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from 'react-router-dom'
 import { signupAxiosFunction } from '../../Services/CustomerApi.js'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // Signup validation rules
 
@@ -48,7 +49,9 @@ const signupSchema = z.object({
 })
 
 
-function CustomerSignup({ language }) {
+function CustomerSignup() {
+
+  const { language } = useLanguage()
 
   const navigate = useNavigate()
 

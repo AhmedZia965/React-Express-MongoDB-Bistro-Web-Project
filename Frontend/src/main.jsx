@@ -11,13 +11,16 @@ import { RouterProvider } from 'react-router-dom'
 import router from './router.jsx'
 
 import { AuthProvider } from './Context/AuthContext.jsx'
+import { LanguageProvider } from './Context/LanguageContext.jsx'
 
 
 // Starts the React application
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <LanguageProvider>
+        <RouterProvider router={router} />
+      </LanguageProvider>
     </AuthProvider>
   </StrictMode>,
 )

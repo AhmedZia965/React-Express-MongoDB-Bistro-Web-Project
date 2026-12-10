@@ -1,5 +1,6 @@
 
 import { Navigate } from 'react-router-dom'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
 // Protects stakeholder routes
 function ProtectedRoute({ children, tokenKey, redirectTo }) {

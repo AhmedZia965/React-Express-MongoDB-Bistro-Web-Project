@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom'
 
 import StaffNavbar from './StaffNavbar'
 import StaffFooter from './StaffFooter'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
-function StaffOrders({ language, setLanguage }) {
+function StaffOrders() {
+
+  const { language, setLanguage } = useLanguage()
 
   // Orders will come from the database later
   const orders = []
@@ -12,8 +15,6 @@ function StaffOrders({ language, setLanguage }) {
   return (
     <>
       <StaffNavbar
-        language={language}
-        setLanguage={setLanguage}
       />
 
       <div className="staff-orders-page">
@@ -233,7 +234,7 @@ function StaffOrders({ language, setLanguage }) {
 
       </div>
 
-      <StaffFooter language={language} />
+      <StaffFooter />
 
     </>
   )

@@ -1,5 +1,5 @@
 
-import { createBrowserRouter, useOutletContext, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 
 import App from './app.jsx'
 import ProtectedRoute from './RoutesProtection/ProtectedRoute.jsx'
@@ -39,14 +39,6 @@ import CustomerManagement from './AdminPages/Admin/CustomerManagement.jsx'
 import AdminOfferManagement from './AdminPages/Admin/AdminOfferManagement.jsx'
 
 
-// Gets language and setLanguage from App
-function RouteWrapper({ children }) {
-    const { language, setLanguage } = useOutletContext()
-
-    return children({ language, setLanguage })
-}
-
-
 // Protects Staff Routes
 function StaffRoute({ children, allowedRoles }) {
 
@@ -68,7 +60,6 @@ function StaffRoute({ children, allowedRoles }) {
 // Creates the browser router
 const router = createBrowserRouter([
     {
-        // App controls the common layout
         path: '/',
         element: <App />,
 
@@ -80,17 +71,13 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: (
-                    <RouteWrapper>
-                        {({ language, setLanguage }) => (
-                            <>
-                                <Hero language={language} />
-                                <Menu language={language} />
-                                <About language={language} />
-                                <Offers language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <Hero />
+                        <Menu />
+                        <About />
+                        <Offers />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -98,14 +85,10 @@ const router = createBrowserRouter([
             {
                 path: 'rewards',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <Rewards language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <Rewards />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -114,14 +97,10 @@ const router = createBrowserRouter([
                 path: 'addresses',
                 element: (
                     <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
-                        <RouteWrapper>
-                            {({ language }) => (
-                                <>
-                                    <Addresses language={language} />
-                                    <Footer language={language} />
-                                </>
-                            )}
-                        </RouteWrapper>
+                        <>
+                            <Addresses />
+                            <Footer />
+                        </>
                     </ProtectedRoute>
                 )
             },
@@ -130,14 +109,10 @@ const router = createBrowserRouter([
             {
                 path: 'menu',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <MainMenu language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <MainMenu />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -145,14 +120,10 @@ const router = createBrowserRouter([
             {
                 path: 'cart',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <Cart language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <Cart />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -161,14 +132,10 @@ const router = createBrowserRouter([
                 path: 'checkout',
                 element: (
                     <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
-                        <RouteWrapper>
-                            {({ language }) => (
-                                <>
-                                    <Checkout language={language} />
-                                    <Footer language={language} />
-                                </>
-                            )}
-                        </RouteWrapper>
+                        <>
+                            <Checkout />
+                            <Footer />
+                        </>
                     </ProtectedRoute>
                 )
             },
@@ -177,14 +144,10 @@ const router = createBrowserRouter([
             {
                 path: 'location',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <Location language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <Location />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -192,14 +155,10 @@ const router = createBrowserRouter([
             {
                 path: 'learn-more',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <LearnMore language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <LearnMore />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -207,14 +166,10 @@ const router = createBrowserRouter([
             {
                 path: 'signup',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <CustomerSignup language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <CustomerSignup />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -222,14 +177,10 @@ const router = createBrowserRouter([
             {
                 path: 'login',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <CustomerLogin language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <CustomerLogin />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -237,14 +188,10 @@ const router = createBrowserRouter([
             {
                 path: 'feedback',
                 element: (
-                    <RouteWrapper>
-                        {({ language }) => (
-                            <>
-                                <CustomerFeedback language={language} />
-                                <Footer language={language} />
-                            </>
-                        )}
-                    </RouteWrapper>
+                    <>
+                        <CustomerFeedback />
+                        <Footer />
+                    </>
                 )
             },
 
@@ -253,14 +200,10 @@ const router = createBrowserRouter([
                 path: 'profile',
                 element: (
                     <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
-                        <RouteWrapper>
-                            {({ language }) => (
-                                <>
-                                    <CustomerProfile language={language} />
-                                    <Footer language={language} />
-                                </>
-                            )}
-                        </RouteWrapper>
+                        <>
+                            <CustomerProfile />
+                            <Footer />
+                        </>
                     </ProtectedRoute>
                 )
             },
@@ -270,33 +213,21 @@ const router = createBrowserRouter([
                 path: 'profile-management',
                 element: (
                     <ProtectedRoute tokenKey="customerToken" redirectTo="/login">
-                        <RouteWrapper>
-                            {({ language }) => (
-                                <>
-                                    <ProfileManagement language={language} />
-                                    <Footer language={language} />
-                                </>
-                            )}
-                        </RouteWrapper>
+                        <>
+                            <ProfileManagement />
+                            <Footer />
+                        </>
                     </ProtectedRoute>
                 )
             },
+
 
             // ================= STAFF PAGES =================
 
             // Staff Login
             {
                 path: 'staff-login',
-                element: (
-                    <RouteWrapper>
-                        {({ language, setLanguage }) => (
-                            <StaffLogin
-                                language={language}
-                                setLanguage={setLanguage}
-                            />
-                        )}
-                    </RouteWrapper>
-                )
+                element: <StaffLogin />
             },
 
             // Staff Dashboard - All Staff
@@ -304,14 +235,7 @@ const router = createBrowserRouter([
                 path: 'staff-dashboard',
                 element: (
                     <StaffRoute>
-                        <RouteWrapper>
-                            {({ language, setLanguage }) => (
-                                <StaffDashboard
-                                    language={language}
-                                    setLanguage={setLanguage}
-                                />
-                            )}
-                        </RouteWrapper>
+                        <StaffDashboard />
                     </StaffRoute>
                 )
             },
@@ -321,14 +245,7 @@ const router = createBrowserRouter([
                 path: 'staff-menu',
                 element: (
                     <StaffRoute allowedRoles={['Manager']}>
-                        <RouteWrapper>
-                            {({ language, setLanguage }) => (
-                                <StaffMenu
-                                    language={language}
-                                    setLanguage={setLanguage}
-                                />
-                            )}
-                        </RouteWrapper>
+                        <StaffMenu />
                     </StaffRoute>
                 )
             },
@@ -338,14 +255,7 @@ const router = createBrowserRouter([
                 path: 'staff-orders',
                 element: (
                     <StaffRoute allowedRoles={['Manager', 'Chef']}>
-                        <RouteWrapper>
-                            {({ language, setLanguage }) => (
-                                <StaffOrders
-                                    language={language}
-                                    setLanguage={setLanguage}
-                                />
-                            )}
-                        </RouteWrapper>
+                        <StaffOrders />
                     </StaffRoute>
                 )
             },
@@ -355,14 +265,7 @@ const router = createBrowserRouter([
                 path: 'staff-profile',
                 element: (
                     <StaffRoute>
-                        <RouteWrapper>
-                            {({ language, setLanguage }) => (
-                                <StaffProfile
-                                    language={language}
-                                    setLanguage={setLanguage}
-                                />
-                            )}
-                        </RouteWrapper>
+                        <StaffProfile />
                     </StaffRoute>
                 )
             },
@@ -373,19 +276,10 @@ const router = createBrowserRouter([
             // Admin Login
             {
                 path: 'admin-login',
-                element: (
-                    <RouteWrapper>
-                        {({ language, setLanguage }) => (
-                            <AdminLogin
-                                language={language}
-                                setLanguage={setLanguage}
-                            />
-                        )}
-                    </RouteWrapper>
-                )
+                element: <AdminLogin />
             },
 
-            // Admin Dashboard (sidebar layout) with its child pages
+            // Admin Dashboard with nested pages
             {
                 path: 'admin-dashboard',
                 element: (
@@ -393,14 +287,7 @@ const router = createBrowserRouter([
                         tokenKey="adminToken"
                         redirectTo="/admin-login"
                     >
-                        <RouteWrapper>
-                            {({ language, setLanguage }) => (
-                                <AdminDashboard
-                                    language={language}
-                                    setLanguage={setLanguage}
-                                />
-                            )}
-                        </RouteWrapper>
+                        <AdminDashboard />
                     </ProtectedRoute>
                 ),
 

@@ -9,6 +9,7 @@ import {
   saveCustomerAddressesAxiosFunction
 } from '../../Services/CustomerApi.js'
 import './Customer.css'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 const MAX_ADDRESSES = 5
 
@@ -81,7 +82,9 @@ const emptyAddress = {
   isDefault: false
 }
 
-function Addresses({ language }) {
+function Addresses() {
+
+  const { language } = useLanguage()
   const t = (en, ar) => (language === 'EN' ? en : ar)
   const navigate = useNavigate()
 

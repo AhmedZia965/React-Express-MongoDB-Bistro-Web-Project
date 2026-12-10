@@ -1,8 +1,13 @@
+
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getCustomerProfileAxiosFunction } from '../Services/CustomerApi.js'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function Rewards({ language }) {
+function Rewards() {
+
+  const { language } = useLanguage()
+
   const navigate = useNavigate()
 
   // Checks if the customer is logged in

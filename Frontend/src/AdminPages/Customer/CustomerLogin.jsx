@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { loginAxiosFunction } from '../../Services/CustomerApi.js'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // Login validation rules
 const loginSchema = z.object({
@@ -22,7 +23,9 @@ const loginSchema = z.object({
     .max(128, 'Password cannot exceed 128 characters')
 })
 
-function CustomerLogin({ language }) {
+function CustomerLogin() {
+
+  const { language } = useLanguage()
   const navigate = useNavigate()
   const { login } = useAuth()
 

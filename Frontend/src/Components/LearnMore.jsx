@@ -1,6 +1,9 @@
 import '../App.css'
+import { useLanguage } from '../Context/LanguageContext.jsx'
 
-function LearnMore({ language }) {
+function LearnMore() {
+
+  const { language } = useLanguage()
 
   return (
 

@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { adminLoginAxiosFunction } from '../../Services/AdminApi.js'
 import { useAuth } from '../../Context/AuthContext.jsx'
+import { useLanguage } from '../../Context/LanguageContext.jsx'
 
 // Admin login validation rules
 const adminLoginSchema = z.object({
@@ -20,7 +21,9 @@ const adminLoginSchema = z.object({
     .max(128, 'Password cannot exceed 128 characters')
 })
 
-function AdminLogin({ language, setLanguage }) {
+function AdminLogin() {
+
+  const { language, setLanguage } = useLanguage()
 
   // Used to navigate to Admin Dashboard
   const navigate = useNavigate()
